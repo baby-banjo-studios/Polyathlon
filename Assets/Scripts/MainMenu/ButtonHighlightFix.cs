@@ -7,14 +7,14 @@ public class ButtonHighlightFix : MonoBehaviour, IPointerEnterHandler, IPointerE
 {
     public void OnPointerEnter(PointerEventData _)
     {
-        if (!EventSystem.current.alreadySelecting)
+        if (EventSystem.current != null && !EventSystem.current.alreadySelecting)
         {
             EventSystem.current.SetSelectedGameObject(gameObject);
         }
     }
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (EventSystem.current.currentSelectedGameObject == gameObject)
+        if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == gameObject)
         {
             EventSystem.current.SetSelectedGameObject(null);
         }

@@ -142,8 +142,24 @@ public class Spinner : Selectable, IPointerEnterHandler, IPointerExitHandler
 
     public override void OnDeselect(BaseEventData eventData)
     {
-        base.OnSelect(eventData);
+        base.OnDeselect(eventData);
         animator.SetBool("SelfSelected", false);
+    }
+
+    public override void OnMove(AxisEventData eventData)
+    {
+        if (eventData.moveDir == MoveDirection.Left)
+        {
+            Navigate(false);
+        }
+        else if (eventData.moveDir == MoveDirection.Right)
+        {
+            Navigate(true);
+        }
+        else
+        {
+            base.OnMove(eventData);
+        }
     }
 
     public override void OnPointerEnter(PointerEventData eventData)

@@ -96,23 +96,21 @@ public class GridEntry : Selectable, IPointerEnterHandler
 
     public override void OnPointerEnter(PointerEventData eventData)
     {
-        if (mouseSelector != null)
+        if (mouseSelector != null && mouseSelector.Active && !mouseSelector.Locked)
         {
-            base.OnPointerEnter(eventData);
-            mouseSelector.InterruptMove();
-
-            if (mouseSelector.selectedEntry != null && mouseSelector.selectedEntry != this && !mouseSelector.Locked)
+            if (mouseSelector.selectedEntry != null && mouseSelector.selectedEntry != this)
             {
                 mouseSelector.selectedEntry.RemoveSelector(mouseSelector);
                 mouseSelector.selectedEntry = this;
                 AddSelector(mouseSelector, false);
+                selectedCallback?.Invoke(this, eventData);
             }
         }
     }
 
     public override void OnSelect(BaseEventData eventData)
     {
-        base.OnSelect(eventData);
+        //base.OnSelect(eventData);
         if (selectedCallback != null)
         {
             selectedCallback(this, eventData);
@@ -129,10 +127,12 @@ public class GridEntry : Selectable, IPointerEnterHandler
         for (int i = 0; i < currentSelectors.Count; i++)
         {
             targets[i].gameObject.SetActive(true);
-            if (warp)
-            {
-                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)targetParent);
-            }
+        }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)targetParent);
+
+        for (int i = 0; i < currentSelectors.Count; i++)
+        {
             currentSelectors[i].MoveToTarget(targets[i], warp);
         }
     }

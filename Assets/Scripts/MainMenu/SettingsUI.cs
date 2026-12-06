@@ -15,6 +15,9 @@ public class SettingsUI : BaseMenuUI
     [SerializeField]
     private AudioMixer mixer;
 
+    private bool embeddedInPauseMenu = false;
+    private ControlScheme playerControlScheme;
+
     /// <summary>
     /// Awake is called when the script instance is being loaded.
     /// </summary>
@@ -48,6 +51,21 @@ public class SettingsUI : BaseMenuUI
         }
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        if (embeddedInPauseMenu && playerControlScheme == ControlScheme.Gamepad)
+        {
+            firstSelectable.Select();
+        }
+    }
+
+    public void InitializeEmbedded(ControlScheme scheme)
+    {
+        embeddedInPauseMenu = true;
+        playerControlScheme = scheme;
+    }
+
     // need these to be loaded immediately
     public void LoadPrefs()
     {
@@ -66,18 +84,6 @@ public class SettingsUI : BaseMenuUI
         if (player.IsPrimary())
         {
             base.Navigate(player, input);
-
-            if (input.x != 0)
-            {
-                if (EventSystem.current.currentSelectedGameObject == unitsSpinner.gameObject)
-                {
-                    unitsSpinner.Navigate(input.x > 0);
-                }
-                else if (EventSystem.current.currentSelectedGameObject == qualitySpinner.gameObject)
-                {
-                    qualitySpinner.Navigate(input.x > 0);
-                }
-            }
         }
     }
 

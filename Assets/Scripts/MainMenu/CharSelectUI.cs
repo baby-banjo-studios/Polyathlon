@@ -92,8 +92,14 @@ public class CharSelectUI : BaseMenuUI
             indicator.RemovePlayer();
         }
 
+        foreach (CharSelectPreview preview in charSelectPreviews)
+        {
+            preview.SelectCharacter(null);
+        }
+
         foreach (GridEntry entry in entries)
         {
+            entry.SetMouseSelector(null);
             entry.Reset();
         }
 
@@ -187,23 +193,19 @@ public class CharSelectUI : BaseMenuUI
             {
                 selector.Unlock();
                 indicators[player.PlayerNum].Unready();
+                UpdateReadyOverlay();
             }
             else
             {
-                // dont remove if last player
                 if (numPlayers > 1)
-                { 
+                {
+                    indicators[player.PlayerNum].RemovePlayer();
                     RemovePlayer(player);
                 }
-                numPlayers--;
-                indicators[player.PlayerNum].RemovePlayer();
-            }
-            
-            UpdateReadyOverlay();
-
-            if (numPlayers < 1)
-            {
-                mainMenuUI.TransitionToPreviousMode();
+                else
+                {
+                    mainMenuUI.TransitionToPreviousMode();
+                }
             }
         }
     }
@@ -299,6 +301,11 @@ public class CharSelectUI : BaseMenuUI
                     {
                         entry.AddSelector(selector, false);
                         selector.selectedEntry = entry;
+                        CharSelectPreview preview = GetPreviewForPlayer(player);
+                        if (preview != null)
+                        {
+                            preview.SelectCharacter((CharacterRegistry)entry.Registry);
+                        }
                         break;
                     }
                 
@@ -322,7 +329,20 @@ public class CharSelectUI : BaseMenuUI
         if (players[player.PlayerNum] != null)
         {
             players[player.PlayerNum] = null;
-            
+
+            if (player.ControlScheme == ControlScheme.Keyboard)
+            {
+                foreach (GridEntry entry in entries)
+                {
+                    entry.SetMouseSelector(null);
+                }
+            }
+
+            CharSelectPreview preview = GetPreviewForPlayer(player);
+            if (preview != null)
+            {
+                preview.SelectCharacter(null);
+            }
 
             UpdateReadyOverlay();
             Selector selector = GetSelectorForPlayer(player);
@@ -367,7 +387,8 @@ public class CharSelectUI : BaseMenuUI
     protected void OnGridEntrySelected(GridEntry gridEntry, BaseEventData eventData)
     {
         MainMenuPlayer player = eventData.currentInputModule.GetComponent<MainMenuPlayer>();
-        if (player.ControlScheme == ControlScheme.Keyboard)
+        Selector selector = GetSelectorForPlayer(player);
+        if (player != null && player.ControlScheme == ControlScheme.Keyboard && selector != null && !selector.Locked)
         {
             CharSelectPreview preview = GetPreviewForPlayer(player);
             if (preview != null)

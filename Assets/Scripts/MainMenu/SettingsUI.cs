@@ -84,18 +84,6 @@ public class SettingsUI : BaseMenuUI
         if (player.IsPrimary())
         {
             base.Navigate(player, input);
-
-            if (input.x != 0)
-            {
-                if (EventSystem.current.currentSelectedGameObject == unitsSpinner.gameObject)
-                {
-                    unitsSpinner.Navigate(input.x > 0);
-                }
-                else if (EventSystem.current.currentSelectedGameObject == qualitySpinner.gameObject)
-                {
-                    qualitySpinner.Navigate(input.x > 0);
-                }
-            }
         }
     }
 

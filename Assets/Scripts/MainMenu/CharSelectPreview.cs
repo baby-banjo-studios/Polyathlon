@@ -26,7 +26,7 @@ public class CharSelectPreview : MonoBehaviour
         {
             unselectedModel.SetActive(false);
         }
-        if (modelLookup.TryGetValue(choice, out GameObject selectedModel))
+        if (choice != null && modelLookup.TryGetValue(choice, out GameObject selectedModel))
         {
             selectedModel.SetActive(true);
         }

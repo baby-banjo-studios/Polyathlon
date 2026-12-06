@@ -33,15 +33,16 @@ public class Selector : MonoBehaviour
 
     public void MoveToTarget(RectTransform newTarget, bool warp)
     {
+        InterruptMove();
+        target = newTarget;
+
         if (warp || !gameObject.activeInHierarchy)
         {
-            target = newTarget;
             transform.position = newTarget.position;
         }
-        else if (!isMoving)
+        else
         {
             isMoving = true;
-            target = newTarget;
             activeCoroutine = StartCoroutine(MoveToTargetCoroutine());
         }
     }

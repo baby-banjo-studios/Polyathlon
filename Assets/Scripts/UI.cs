@@ -271,6 +271,7 @@ public class UI : MonoBehaviour
             // receivedFirstNavEvent = false;
             if (((PlayerController)racer).ControlScheme == ControlScheme.Gamepad)
             {
+                EventSystem.current.sendNavigationEvents = true;
                 firstSelectable.Select();
             }
             else

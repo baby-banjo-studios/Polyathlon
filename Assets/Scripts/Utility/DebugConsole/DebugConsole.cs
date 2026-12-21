@@ -456,7 +456,7 @@ public class DebugConsole : MonoBehaviour
         {
             if (racer is PlayerController)
             {
-                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID, racer.name));
+                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID + 1, racer.name));
             }
         }
         // list NPCs next
@@ -464,7 +464,7 @@ public class DebugConsole : MonoBehaviour
         {
             if (racer is NPC)
             {
-                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID, racer.name));
+                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID + 1, racer.name));
             }
         }
         return true;

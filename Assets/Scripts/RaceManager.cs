@@ -527,6 +527,7 @@ public class RaceManager : MonoBehaviour
 
     public static void NextRace()
     {
+        instance.raceSettings.ResetGravity();
         if (instance.raceSettings.HasNextRace)
         {
             Debug.Log("Starting next race!");
@@ -540,6 +541,7 @@ public class RaceManager : MonoBehaviour
 
     public static void ReturnToMenu()
     {
+        instance.raceSettings.ResetGravity();
         if (IsRaceActive)
         {
             instance.isRaceActive = false;

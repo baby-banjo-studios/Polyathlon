@@ -50,7 +50,7 @@ public class RaceSettings : MonoBehaviour
 
     public bool HasNextRace { get => currRaceIdx < numRaces - 1; }
     public bool IsMidRace { get; protected set; }
-    
+    public Vector3 StartingGravity { get; private set; }
     public static RaceSettings instance;
 
     void Awake()
@@ -59,6 +59,7 @@ public class RaceSettings : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(this);
+            StartingGravity = Physics.gravity;
         }
         else
         {
@@ -144,10 +145,12 @@ public class RaceSettings : MonoBehaviour
     public void EndRace()
     {
         IsMidRace = false;
+        ResetGravity();
     }
 
     public void StartNextRace()
     {
+        ResetGravity();
         currRaceIdx++;
         if (raceSelection == RaceSelection.InOrder || raceSelection == RaceSelection.Random)
         {
@@ -218,5 +221,9 @@ public class RaceSettings : MonoBehaviour
         }
     }
 
+    public void ResetGravity()
+    {
+        Physics.gravity = StartingGravity;
+    }
 
 }

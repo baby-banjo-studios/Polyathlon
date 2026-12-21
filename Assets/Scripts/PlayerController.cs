@@ -580,12 +580,17 @@ public class PlayerController : Racer
     {
         Vector2 movePreserve = move;
         base.SetMovementMode(mode, initial);
-        playerInput.currentActionMap = playerInput.actions.actionMaps[(int)mode];
-        if (controlScheme == ControlScheme.Keyboard)
+
+        if (!isFinished)
         {
-            playerInput.actions.FindActionMap("Debug").Enable();
+            playerInput.currentActionMap = playerInput.actions.actionMaps[(int)mode];
+            if (controlScheme == ControlScheme.Keyboard)
+            {
+                playerInput.actions.FindActionMap("Debug").Enable();
+            }
+            Debug.Log("currentActionMap " + playerInput.currentActionMap);
         }
-        Debug.Log("currentActionMap " + playerInput.currentActionMap);
+
         move = movePreserve;
     }
 

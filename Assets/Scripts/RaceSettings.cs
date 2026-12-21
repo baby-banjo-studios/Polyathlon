@@ -112,7 +112,11 @@ public class RaceSettings : MonoBehaviour
         {
             this.preloadedStages.Add(registry);
         }
-        selectedStage = preloadedStages[0];
+
+        if (this.preloadedStages.Count > 0)
+        {
+            selectedStage = this.preloadedStages[0];
+        }
     }
 
     public void SetRaceParams(int numRaces, RaceSelection raceSelection, LootTable lootTable, CPUDifficulty cpuDifficulty, int numCPUs)
@@ -127,11 +131,7 @@ public class RaceSettings : MonoBehaviour
 
     public void StartRace()
     {
-        if (IsMidRace)
-        {
-            currRaceIdx++;
-        }
-        else
+        if (!IsMidRace)
         {
             // reassign player choice numbers in case p1 dropped out in select screen
             FlattenIDs();
@@ -145,6 +145,7 @@ public class RaceSettings : MonoBehaviour
     public void EndRace()
     {
         IsMidRace = false;
+        currRaceIdx = 0;
         ResetGravity();
     }
 
@@ -154,10 +155,16 @@ public class RaceSettings : MonoBehaviour
         currRaceIdx++;
         if (raceSelection == RaceSelection.InOrder || raceSelection == RaceSelection.Random)
         {
-            if (currRaceIdx < preloadedStages.Count)
+            if (preloadedStages.Count > 0)
             {
-                selectedStage = preloadedStages[currRaceIdx];
+                int stageIdx = currRaceIdx % preloadedStages.Count;
+                selectedStage = preloadedStages[stageIdx];
                 SceneManager.LoadScene(selectedStage.sceneName);
+            }
+            else
+            {
+                EndRace();
+                SceneManager.LoadScene(mainMenuSceneName);
             }
         }
         else if (raceSelection == RaceSelection.P1Choose)

@@ -67,6 +67,7 @@ public class RaceManager : MonoBehaviour
     private bool respawnOnUse = false;
     public static bool IsTrainingCourse { get => instance.isTrainingCourse; } // use this for training scenes
     public static bool RespawnOnUse { get => instance.respawnOnUse; } // use this for training scenes
+    private bool isTransitioningScene = false;
     public static LootTable CurrLootTable
     {
         get
@@ -527,6 +528,9 @@ public class RaceManager : MonoBehaviour
 
     public static void NextRace()
     {
+        if (instance.isTransitioningScene) return;
+        instance.isTransitioningScene = true;
+
         instance.raceSettings.ResetGravity();
         if (instance.raceSettings.HasNextRace)
         {

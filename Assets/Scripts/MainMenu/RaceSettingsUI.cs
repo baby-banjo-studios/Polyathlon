@@ -73,6 +73,10 @@ public class RaceSettingsUI : BaseMenuUI
 
     public void ApplySettings()
     {
+        if (allReadyOverlay.isActiveAndEnabled)
+        {
+            return;
+        }
         if (int.TryParse(raceNumSpinner.Value, out int numRaces) &&
             //Enum.TryParse(raceSelectSpinner.Value, out RaceSelection raceSelection) &&
             EnumUtility.TryGetValueFromDescription(raceSelectSpinner.Value, out RaceSelection raceSelection) &&

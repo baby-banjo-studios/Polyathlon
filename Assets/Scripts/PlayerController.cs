@@ -250,7 +250,7 @@ public class PlayerController : Racer
     
     public void OnFinishAnyKeyPressed(InputAction.CallbackContext ctx)
     {
-        if (!RaceManager.IsPaused)
+        if (ctx.performed && !RaceManager.IsPaused)
         {
             Debug.Log("OnFinishAnyKeyPressed now!");
             RaceManager.NextRace();

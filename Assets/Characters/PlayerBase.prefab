@@ -1017,7 +1017,19 @@ MonoBehaviour:
     m_ActionId: b36b5ad1-0393-4395-9b2f-42f29015109a
     m_ActionName: 'Paused/Navigate[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5786434344950617427}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnPause
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 022e0ed0-48bc-4e48-be25-a2f02274085c
     m_ActionName: 'Paused/Pause[/Keyboard/escape]'
   - m_PersistentCalls:

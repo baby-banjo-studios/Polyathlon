@@ -260,6 +260,7 @@ public class PlayerController : Racer
     // This is only for exiting training while using a gamepad
     public void OnPause(InputAction.CallbackContext ctx)
     {
+        Debug.Log($"OnPause fired: performed={ctx.performed}, isFinished={isFinished}, state={RaceManager.CurrentGameState}");
         if (ctx.performed == true && !isFinished)
         {
             // if (RaceManager.IsTrainingCourse)
@@ -690,6 +691,7 @@ public class PlayerController : Racer
             photoModeController.SetControlScheme(playerInput);
             playerInput.currentActionMap = playerInput.actions.FindActionMap("PhotoMode");
             cameraController.gameObject.SetActive(false);
+            vfx.gameObject.SetActive(false);
         }
         else
         {
@@ -699,6 +701,7 @@ public class PlayerController : Racer
                 photoModeController = null;
             }
             cameraController.gameObject.SetActive(true);
+            vfx.gameObject.SetActive(true);
         }
     }
 

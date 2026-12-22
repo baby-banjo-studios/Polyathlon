@@ -21,6 +21,8 @@ public class VFX : MonoBehaviour
     [SerializeField] private GameObject targetLockObj;
     private Transform target;
     private bool targeting;
+    private float damageElapsedTime = 0f;
+    private bool isShowingDamage = false;
 
     private void Awake()
     {
@@ -113,20 +115,36 @@ public class VFX : MonoBehaviour
 
     public void ShowDamage()
     {
+        damageElapsedTime = 0f;
+        isShowingDamage = true;
+
+        // Stop any previous fade so two don't both try to modify damageImage.color
+        StopCoroutine(ShowDamageCoroutine()); 
         StartCoroutine(ShowDamageCoroutine());
     } 
+
+    private void OnEnable()
+    {
+        // If we were mid-fade when disabled for photo mode, pick up where we left off
+        if (isShowingDamage && damageElapsedTime < damageFadeTime)
+        {
+            StartCoroutine(ShowDamageCoroutine());
+        }
+    }
 
     private IEnumerator ShowDamageCoroutine()
     {
         Color opaque = new Color(damageImage.color.r, damageImage.color.g, damageImage.color.b, 1f);
         Color transparent = new Color(damageImage.color.r, damageImage.color.g, damageImage.color.b, 0f);
 
-        float elapsedTime = 0f;
-        while (elapsedTime < damageFadeTime)
+        while (damageElapsedTime < damageFadeTime)
         {
-            elapsedTime += Time.deltaTime;
-            damageImage.color = Color.Lerp(opaque, transparent, elapsedTime / damageFadeTime);
+            damageElapsedTime += Time.deltaTime;
+            damageImage.color = Color.Lerp(opaque, transparent, damageElapsedTime / damageFadeTime);
             yield return null;
         }
+
+        damageImage.color = transparent;
+        isShowingDamage = false;
     }
 }

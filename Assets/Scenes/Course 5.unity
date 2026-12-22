@@ -158243,7 +158243,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -204501,7 +204501,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -394831,7 +394831,7 @@ PrefabInstance:
     - target: {fileID: 4728732957928432610, guid: c27215eb7b47e2d4fabd1daf74b1c844,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 3997
+      value: 4012
       objectReference: {fileID: 0}
     - target: {fileID: 6617368358344023906, guid: c27215eb7b47e2d4fabd1daf74b1c844,
         type: 3}
@@ -442577,7 +442577,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1185872,7 +1185872,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1254543,7 +1254543,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1307163,10 +1307163,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: In Thurst We Trust
+  m_text: In Thrust We Trust
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1644820c579db6347b8013ffee8d40f0, type: 2}
-  m_sharedMaterial: {fileID: -5141466273440935455, guid: e00e410d4c8da654ab2d7d54c0049025,
+  m_sharedMaterial: {fileID: -5141466273440935455, guid: 1644820c579db6347b8013ffee8d40f0,
     type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1307264,7 +1307264,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -5141466273440935455, guid: e00e410d4c8da654ab2d7d54c0049025, type: 2}
+  - {fileID: -5141466273440935455, guid: 1644820c579db6347b8013ffee8d40f0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1309541,7 +1309541,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1487193,7 +1487193,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2051362888}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1550028,7 +1550028,7 @@ PrefabInstance:
     - target: {fileID: 6195491689657726380, guid: e372cadbefdb71549baf276233db1c0f,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4649
+      value: 4670
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1550112,7 +1550112,7 @@ PrefabInstance:
     - target: {fileID: 4728732957928432610, guid: c27215eb7b47e2d4fabd1daf74b1c844,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 4000
+      value: 4015
       objectReference: {fileID: 0}
     - target: {fileID: 6617368358344023906, guid: c27215eb7b47e2d4fabd1daf74b1c844,
         type: 3}

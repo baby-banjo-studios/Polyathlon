@@ -39,7 +39,6 @@ public class DebugConsole : MonoBehaviour
     private Racer racer;    // only used to keep track of who opened console
 
     public LootTable allItems;
-    private Vector3 startingGravity;
 
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -81,8 +80,6 @@ public class DebugConsole : MonoBehaviour
         }
 
         racer = GetComponentInParent<Racer>();
-
-        startingGravity = Physics.gravity;
     }
 
     private void OnDisable()
@@ -456,7 +453,7 @@ public class DebugConsole : MonoBehaviour
         {
             if (racer is PlayerController)
             {
-                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID, racer.name));
+                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID + 1, racer.name));
             }
         }
         // list NPCs next
@@ -464,7 +461,7 @@ public class DebugConsole : MonoBehaviour
         {
             if (racer is NPC)
             {
-                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID, racer.name));
+                DisplayFeedback(String.Format("- {0,2}: {1}", racer.racerID + 1, racer.name));
             }
         }
         return true;
@@ -679,7 +676,7 @@ public class DebugConsole : MonoBehaviour
     private bool HandleSetGravity(string[] args)
     {
         float gravityScale = Single.Parse(args[0]);
-        Physics.gravity = startingGravity * gravityScale;
+        Physics.gravity = RaceSettings.instance.StartingGravity * gravityScale;
         DisplayFeedback(String.Format("Set gravity to {0} m/s<sup>2</sup>", Physics.gravity.y));
         return true;
     }
@@ -688,7 +685,7 @@ public class DebugConsole : MonoBehaviour
     {
         // no args
         Time.timeScale = 1f;
-        Physics.gravity = startingGravity;
+        RaceSettings.instance.ResetGravity();
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(currentSceneIndex);
         return true;

@@ -78,8 +78,11 @@ public class GridEntry : Selectable, IPointerEnterHandler
 
     public virtual void AddSelector(Selector selector, bool warp)
     {
-        currentSelectors.Add(selector);
-        currentSelectors.Sort((a, b) => a.SelectorIndex.CompareTo(b.SelectorIndex));
+        if (!currentSelectors.Contains(selector))
+        {
+            currentSelectors.Add(selector);
+            currentSelectors.Sort((a, b) => a.SelectorIndex.CompareTo(b.SelectorIndex));
+        }
         Redraw(warp);
     }
 
@@ -98,11 +101,17 @@ public class GridEntry : Selectable, IPointerEnterHandler
     {
         if (mouseSelector != null && mouseSelector.Active && !mouseSelector.Locked)
         {
+            EventSystem es = eventData.currentInputModule != null
+                ? eventData.currentInputModule.GetComponent<EventSystem>()
+                : null;
+
+            if (es != null && es.currentSelectedGameObject != gameObject)
+            {
+                es.SetSelectedGameObject(gameObject);
+            }
+
             if (mouseSelector.selectedEntry != null && mouseSelector.selectedEntry != this)
             {
-                mouseSelector.selectedEntry.RemoveSelector(mouseSelector);
-                mouseSelector.selectedEntry = this;
-                AddSelector(mouseSelector, false);
                 selectedCallback?.Invoke(this, eventData);
             }
         }

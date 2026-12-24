@@ -217,7 +217,7 @@ public class GalleryUI : BaseMenuUI
                     break;
                 case GalleryState.DetailsView:
                     {
-                        if (EventSystem.current.currentSelectedGameObject == detailPhotoSelectable.gameObject && input.x != 0)
+                        if (player.PlayerEventSystem.currentSelectedGameObject == detailPhotoSelectable.gameObject && input.x != 0)
                         {
                             NavigateDetail((int)input.x);
                         }  
@@ -230,41 +230,41 @@ public class GalleryUI : BaseMenuUI
 
     public override void Submit(MainMenuPlayer player)
     {
-        if (player.IsPrimary())
+        if (!gameObject.activeInHierarchy)
         {
-            if (allSnapshotsLoaded)
-            {
-                // TBD there has gotta be a better way than this...
-                if (EventSystem.current.currentSelectedGameObject != backButton.gameObject &&
-                    EventSystem.current.currentSelectedGameObject != fileExplorerButton.gameObject &&
-                    EventSystem.current.currentSelectedGameObject != deleteButton.gameObject &&
-                    EventSystem.current.currentSelectedGameObject != yesButton.gameObject &&
-                    EventSystem.current.currentSelectedGameObject != noButton.gameObject &&
-                    EventSystem.current.currentSelectedGameObject != gridScrollRect.verticalScrollbar.gameObject)
-                {
-                    switch (currState)
-                    {
-                        case GalleryState.GridView:
-                            {
-                                if (isDeleting)
-                                {
-                                    selector.selectedEntry.ToggleRadioButton();
-                                }
-                                else
-                                {
-                                    PopulateDetailsView(selector.selectedEntry);
-                                    currentDetailIdx = selector.selectedEntry.transform.GetSiblingIndex();
-                                }
-                            }
-                            break;
-                        case GalleryState.DetailsView:
-                            {
-                            }
-                            break;
+            return;
+        }
+        if (!player.IsPrimary() || !allSnapshotsLoaded)
+        {
+            return;
+        }
+        GameObject currentSelected = player.PlayerEventSystem.currentSelectedGameObject;
+        if (currentSelected == null || selector.selectedEntry == null)
+        {
+            return;
+        }
 
-                    }
+        // Only allow Submit to open DetailsView / toggle radio if a GridEntry is actually selected
+        if (currentSelected != selector.selectedEntry.gameObject)
+        {
+            return;
+        }
+
+        switch (currState)
+        {
+            case GalleryState.GridView:
+                if (isDeleting)
+                {
+                    selector.selectedEntry.ToggleRadioButton();
                 }
-            }
+                else
+                {
+                    PopulateDetailsView(selector.selectedEntry);
+                    currentDetailIdx = selector.selectedEntry.transform.GetSiblingIndex();
+                }
+                break;
+            case GalleryState.DetailsView:
+                break;
         }
     }
 
@@ -472,16 +472,10 @@ public class GalleryUI : BaseMenuUI
                     deleteNav.selectOnDown = lastGridEntryInFirstRow;
                     deleteButton.navigation = deleteNav;
 
-                    if (gridEntriesOrdered.Count > 0)
+                    if (mainMenuUI.PrimaryControlScheme == ControlScheme.Gamepad && gridEntriesOrdered.Count > 0)
                     {
-                        if (currentDetailIdx < 0)
-                        {
-                            gridEntriesOrdered[0].Select();
-                        }
-                        else
-                        {
-                            gridEntriesOrdered[currentDetailIdx].Select();
-                        }
+                        int idx = Mathf.Clamp(currentDetailIdx, 0, gridEntriesOrdered.Count - 1);
+                        gridEntriesOrdered[idx].Select();
                     }
                 }
                 break;

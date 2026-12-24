@@ -94,14 +94,22 @@ public class PolypediaUI : BaseMenuUI
         {
             case PolypediaState.TypeView:
                 {
-                    typeSelectView.SetActive(true);   
+                    typeSelectView.SetActive(true);
+                    if (mainMenuUI.PrimaryControlScheme == ControlScheme.Gamepad && firstSelectable != null)
+                    {
+                        firstSelectable.Select();
+                    }   
                 }
                 break;
             case PolypediaState.GridView:
+            {
+                gridSelectView.SetActive(true);
+                if (mainMenuUI.PrimaryControlScheme == ControlScheme.Gamepad && selector.selectedEntry != null)
                 {
-                    gridSelectView.SetActive(true);   
+                    selector.selectedEntry.Select();
                 }
-                break;
+            }
+            break;
             case PolypediaState.DetailsView:
                 {
                     detailsView.SetActive(true);   
@@ -141,38 +149,13 @@ public class PolypediaUI : BaseMenuUI
                         base.Navigate(player, input);
                     }
                     break;
+                
                 case PolypediaState.GridView:
                     {
-                        if (selector.selectedEntry != null && !selector.Locked)
+                        // Let EventSystem handle navigation; OnGridEntrySelected will move the selector.
+                        if (player.PlayerEventSystem.currentSelectedGameObject == null && selector.selectedEntry != null)
                         {
-                            UnityEngine.UI.Selectable nextButton = null;
-                            if (input.x > 0)
-                            {
-                                nextButton = selector.selectedEntry.Button.FindSelectableOnRight();
-                            }
-                            else if (input.x < 0)
-                            {
-                                nextButton = selector.selectedEntry.Button.FindSelectableOnLeft();
-                            }
-                            else if (input.y > 0)
-                            {
-                                nextButton = selector.selectedEntry.Button.FindSelectableOnUp();
-                            }
-                            else if (input.y < 0)
-                            {
-                                nextButton = selector.selectedEntry.Button.FindSelectableOnDown();
-                            }
-
-                            if (nextButton != null)
-                            {
-                                GridEntry nextEntry = nextButton.GetComponent<GridEntry>();
-                                if (nextEntry != null)
-                                {
-                                    selector.selectedEntry.RemoveSelector(selector);
-                                    selector.selectedEntry = nextEntry;
-                                    selector.selectedEntry.AddSelector(selector, false);
-                                }    
-                            }
+                            selector.selectedEntry.Select();
                         }
                     }
                     break;
@@ -191,29 +174,33 @@ public class PolypediaUI : BaseMenuUI
 
     public override void Submit(MainMenuPlayer player)
     {
-        if (player.IsPrimary())
+        if (!gameObject.activeInHierarchy || !player.IsPrimary())
         {
-            if (EventSystem.current.currentSelectedGameObject != backButton.gameObject)
-                {
-                switch (currState)
-                {
-                    case PolypediaState.TypeView:
-                        {
-                        }
-                        break;
-                    case PolypediaState.GridView:
-                        {
-                            PopulateDetailsView((IPolypediaEntry)selector.selectedEntry.Registry);
-                            currentDetailIdx = selector.selectedEntry.transform.GetSiblingIndex();
-                        }
-                        break;
-                    case PolypediaState.DetailsView:
-                        {
-                        }
-                        break;
+            return;
+        }
 
+        GameObject currentSelected = player.PlayerEventSystem.currentSelectedGameObject;
+        if (currentSelected == null || selector.selectedEntry == null || currentSelected != selector.selectedEntry.gameObject)
+        {
+            return;
+        }
+
+        switch (currState)
+        {
+            case PolypediaState.TypeView:
+                {
                 }
-            }
+                break;
+            case PolypediaState.GridView:
+                {
+                    PopulateDetailsView((IPolypediaEntry)selector.selectedEntry.Registry);
+                    currentDetailIdx = selector.selectedEntry.transform.GetSiblingIndex();
+                }
+                break;
+            case PolypediaState.DetailsView:
+                {
+                }
+                break;
         }
     }
 
@@ -260,7 +247,7 @@ public class PolypediaUI : BaseMenuUI
         foreach (T entry in entries)
         {
             GridEntry gridEntry = Instantiate(gridEntryTemplate, gridParent);
-            gridEntry.Initialize(entry, entry.DisplayName, entry.Thumbnail, 1, 0, null); // TODO get row index
+            gridEntry.Initialize(entry, entry.DisplayName, entry.Thumbnail, 1, 0, OnGridEntrySelected);
             if (mainMenuUI.PrimaryControlScheme == ControlScheme.Keyboard)
             {
                 gridEntry.SetMouseSelector(selector);
@@ -273,6 +260,10 @@ public class PolypediaUI : BaseMenuUI
             Canvas.ForceUpdateCanvases();
             selector.selectedEntry = currentEntries[0];
             selector.selectedEntry.AddSelector(selector, false);    // TODO warp=true is broken
+            if (mainMenuUI.PrimaryControlScheme == ControlScheme.Gamepad)
+            {
+                selector.selectedEntry.Select();
+            }
         }
     }
 
@@ -339,6 +330,20 @@ public class PolypediaUI : BaseMenuUI
             yield return null;
         }
         detailsIconFade.color = transparent;
+    }
+
+    protected void OnGridEntrySelected(GridEntry gridEntry, BaseEventData eventData)
+    {
+        MainMenuPlayer player = eventData.currentInputModule?.GetComponent<MainMenuPlayer>();
+        if (player != null && player.IsPrimary() && selector.selectedEntry != gridEntry)
+        {
+            if (selector.selectedEntry != null)
+            {
+                selector.selectedEntry.RemoveSelector(selector);
+            }
+            selector.selectedEntry = gridEntry;
+            selector.selectedEntry.AddSelector(selector, false);
+        }
     }
 
 }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class StageSelectUI : BaseMenuUI
 {
@@ -52,9 +53,13 @@ public class StageSelectUI : BaseMenuUI
     public override void Reset()
     {
         base.Reset();
-        
+        selector.Unlock();
+        foreach (GridEntry entry in entries)
+        {
+            entry.RemoveSelector(selector);
+        }
 
-        if (stages.stages.Count > 0)
+        if (entries.Count > 0)
         {
             LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)entryParent.transform);
             Canvas.ForceUpdateCanvases();
@@ -160,7 +165,7 @@ public class StageSelectUI : BaseMenuUI
     private void AddStage(StageRegistry stage)
     {
         GridEntry entry = Instantiate(entryTemplate, entryParent);
-        entry.Initialize(stage, stage.displayName, stage.icon, 1, 0, null); // TODO get row index
+        entry.Initialize(stage, stage.displayName, stage.icon, 1, 0, OnGridEntrySelected); // TODO get row index
         entries.Add(entry);
         if (firstSelectable == null)
         {
@@ -193,5 +198,19 @@ public class StageSelectUI : BaseMenuUI
             }
         }
         return registries;
+    }
+
+    protected void OnGridEntrySelected(GridEntry gridEntry, BaseEventData eventData)
+    {
+        MainMenuPlayer player = eventData.currentInputModule?.GetComponent<MainMenuPlayer>();
+        if (player != null && player.IsPrimary() && !selector.Locked && selector.selectedEntry != gridEntry)
+        {
+            if (selector.selectedEntry != null)
+            {
+                selector.selectedEntry.RemoveSelector(selector);
+            }
+            selector.selectedEntry = gridEntry;
+            selector.selectedEntry.AddSelector(selector, false);
+        }
     }
 }

@@ -78,8 +78,11 @@ public class GridEntry : Selectable, IPointerEnterHandler
 
     public virtual void AddSelector(Selector selector, bool warp)
     {
-        currentSelectors.Add(selector);
-        currentSelectors.Sort((a, b) => a.SelectorIndex.CompareTo(b.SelectorIndex));
+        if (!currentSelectors.Contains(selector))
+        {
+            currentSelectors.Add(selector);
+            currentSelectors.Sort((a, b) => a.SelectorIndex.CompareTo(b.SelectorIndex));
+        }
         Redraw(warp);
     }
 

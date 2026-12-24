@@ -386,10 +386,25 @@ public class CharSelectUI : BaseMenuUI
 
     protected void OnGridEntrySelected(GridEntry gridEntry, BaseEventData eventData)
     {
-        MainMenuPlayer player = eventData.currentInputModule.GetComponent<MainMenuPlayer>();
-        Selector selector = GetSelectorForPlayer(player);
-        if (player != null && player.ControlScheme == ControlScheme.Keyboard && selector != null && !selector.Locked)
+        MainMenuPlayer player = eventData.currentInputModule?.GetComponent<MainMenuPlayer>();
+        if (player == null)
         {
+            return;
+        }
+
+        Selector selector = GetSelectorForPlayer(player);
+        if (player.ControlScheme == ControlScheme.Keyboard && selector != null && !selector.Locked)
+        {
+            if (selector.selectedEntry != gridEntry)
+            {
+                if (selector.selectedEntry != null)
+                {
+                    selector.selectedEntry.RemoveSelector(selector);
+                }
+                selector.selectedEntry = gridEntry;
+                selector.selectedEntry.AddSelector(selector, false);
+            }
+
             CharSelectPreview preview = GetPreviewForPlayer(player);
             if (preview != null)
             {

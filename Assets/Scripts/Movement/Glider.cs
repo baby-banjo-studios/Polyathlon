@@ -129,11 +129,16 @@ public class Glider : Movement
         // blend speed in animator to match pace of footsteps
         // normal movement (character moves independent of camera)
         
+
+        ApplyAnimation();
+    }
+
+    public override void ApplyAnimation()
+    {
         speed = Mathf.SmoothStep(speed, actualVelocity.magnitude, Time.deltaTime * 20);
     
         anim.SetFloat("speed", speed / PhysicalSpeedScale, dampTime, Time.deltaTime);
         anim.SetBool("grounded", grounded);
-        
     }
     
     /*  causes the player to toggle their glider */

@@ -90,6 +90,15 @@ public class Wheeler : Movement
         forward = rawForward;
     }
 
+    public override void ApplyAnimation()
+    {
+        // blend speed in animator to match pace of footsteps
+        // normal movement (character moves independent of camera)
+        speed = Mathf.SmoothStep(speed, actualVelocity.magnitude, Time.deltaTime * 20);
+        anim.SetFloat("speed", speed / PhysicalSpeedScale, dampTime, Time.deltaTime);
+        anim.SetBool("grounded", grounded);
+    }  
+
 
     float GetPitchAngle()
     {

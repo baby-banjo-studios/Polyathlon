@@ -126,13 +126,15 @@ public class Bicycle : Movement
                 Land();
             }
         }
+
+        ApplyAnimation();
+    }
+
+    public override void ApplyAnimation()
+    {
         // blend speed in animator to match pace of footsteps
         // normal movement (character moves independent of camera)
-        
         speed = Mathf.SmoothStep(speed, actualVelocity.magnitude, Time.deltaTime * 20);
-
-
-        //setRotationAndSpeed(forward, right);
         RotateMeshes();
         RotateFork();
     }

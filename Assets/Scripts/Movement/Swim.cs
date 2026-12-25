@@ -77,13 +77,17 @@ public class Swim : Movement
             smoothSpeed = Mathf.Lerp(smoothSpeed, 0, Time.deltaTime*8);
         }
         
+       ApplyAnimation();
+    }
+
+    public override void ApplyAnimation()
+    {
         // blend speed in animator to match pace of footsteps
         // normal movement (character moves independent of camera)
         speed = Mathf.SmoothStep(speed, actualVelocity.magnitude, Time.deltaTime * 20);
         anim.SetFloat("speed", speed / PhysicalSpeedScale, dampTime, Time.deltaTime);
         anim.SetBool("grounded", grounded);
     }
-
     
     /*  causes the player to jump */
     public override void Jump(bool hold)

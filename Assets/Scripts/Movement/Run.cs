@@ -86,12 +86,17 @@ public class Run : Movement
         }
         // blend speed in animator to match pace of footsteps
         // normal movement (character moves independent of camera)
-        
+        ApplyAnimation();
+        //Debug.Log("velocity" + velocity);
+    }
+
+    public override void ApplyAnimation()
+    {
+        // blend speed in animator to match pace of footsteps
         speed = Mathf.SmoothStep(speed, actualVelocity.magnitude, Time.deltaTime * 20);
-    
+        
         anim.SetFloat("speed", speed / PhysicalSpeedScale, dampTime, Time.deltaTime);
         anim.SetBool("grounded", grounded);
-        //Debug.Log("velocity" + velocity);
     }
 
     // this is a failsafe in case the player presses jump at the instant

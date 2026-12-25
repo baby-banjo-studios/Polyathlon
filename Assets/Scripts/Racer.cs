@@ -1,7 +1,10 @@
 using UnityEngine;
 using System.Collections;
+using System;
+using System.Runtime.InteropServices;
+using UnityEditor.ShaderGraph;
 
-public class Racer : MonoBehaviour
+public class Racer : MonoBehaviour, IRecordable
 {
     public new string name;
     public int racerID;
@@ -47,6 +50,8 @@ public class Racer : MonoBehaviour
     public AudioClip waterSound;
     public AudioClip equipSound;
 
+    private RaceDataRecorder raceDataRecorder;
+
     public BackpackMount BackpackMount { get => backpackMount; }
     public Vector3 Forward { get => movement.Forward; }
     public Vector3 ItemDropPoint { get => movement.ItemDropPoint; }
@@ -73,6 +78,20 @@ public class Racer : MonoBehaviour
         //animOverride = GetComponent<AnimatorOverrideController>();
         audioSource = GetComponentInChildren<AudioSource>();
         backpackMount = GetComponentInChildren<BackpackMount>();
+
+        // TODO find a better way to assign this
+        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
+
+    }
+
+    protected virtual void OnEnable()
+    {
+        raceDataRecorder?.RegisterRecordable(this);
+    }
+
+    protected virtual void OnDisable()
+    {        
+        raceDataRecorder?.UnregisterRecordable(this);
     }
 
     protected virtual void Start() 
@@ -311,7 +330,7 @@ public class Racer : MonoBehaviour
         this.item = item;
     }
 
-    public void SpeedBoost(float magnitude = 2f, float duration = 5f)
+    public virtual void SpeedBoost(float magnitude = 2f, float duration = 5f)
     {
         remainingBoostTime += duration;
 
@@ -428,6 +447,16 @@ public class Racer : MonoBehaviour
         return movementMode;
     }
 
+    public void Jump()
+    {
+        raceDataRecorder?.RecordEventData(new ReplayEvent(ReplayEventType.Jump,
+                                                          0,
+                                                          Time.time,
+                                                          RecordReplayId,
+                                                          Vector3.zero,
+                                                          Quaternion.identity));
+    }
+
     public bool isGrounded()
     {
         return movement.Grounded;
@@ -436,5 +465,14 @@ public class Racer : MonoBehaviour
     public void Land()
     {
         movement.Land();
+    }
+
+    public int RecordReplayId { get; private set; }
+    public void RecordFrameData(ref byte[] buffer, ref int offset)
+    {
+        SerializationUtility.WriteInt32(RecordReplayId, ref buffer, ref offset);
+        SerializationUtility.WriteVector3(transform.position, ref buffer, ref offset);
+        SerializationUtility.WriteQuaternion(characterMesh.rotation, ref buffer, ref offset);
+        SerializationUtility.WriteVector3(rb.linearVelocity, ref buffer, ref offset);
     }
 }

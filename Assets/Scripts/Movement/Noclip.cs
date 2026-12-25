@@ -76,7 +76,12 @@ public class Noclip : Movement
         {
             smoothSpeed = Mathf.Lerp(smoothSpeed, 0, Time.deltaTime*8);
         }
-            
+
+        ApplyAnimation();
+    }
+
+    public override void ApplyAnimation()
+    {
         Vector3 actualVelocity2D = new Vector3(actualVelocity.x, 0f, actualVelocity.z);
         speed = Mathf.SmoothStep(speed, actualVelocity2D.magnitude, Time.deltaTime * 20);
     

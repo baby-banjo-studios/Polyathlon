@@ -54,7 +54,10 @@ public class PlayerController : Racer
         if (canMove && !RaceManager.IsPaused)
         {
             if (ctx.performed)
+            {
+                Jump();
                 movement.Jump(true);
+            }
             else if (ctx.canceled)
                 movement.Jump(false);
         }

@@ -42,6 +42,39 @@ public class Wheeler : Movement
         SetWheeler(false);
     }
 
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+
+        ApplyDriveForce();        // translation
+        ApplyTurnForce();              // yaw
+        ApplyBalanceTorque();       // self-righting
+
+        // Clamp velocity
+        
+        Vector3 horizontalVel = Vector3.ProjectOnPlane(rb.linearVelocity, Vector3.up);
+
+        if (horizontalVel.magnitude > maxSpeed * BoostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale)
+        {
+            Vector3 clampedHorizontal = horizontalVel.normalized * maxSpeed * BoostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale;
+            rb.linearVelocity = clampedHorizontal + Vector3.up * rb.linearVelocity.y;
+        }
+
+        // clamp drift
+        float maxDriftSpeed = 1;
+        float driftSpeed = Vector3.Dot(rb.linearVelocity, transform.right);
+
+        driftSpeed = Mathf.Clamp(driftSpeed, -maxDriftSpeed, maxDriftSpeed);
+
+        Vector3 lateral = rb.linearVelocity - transform.right * Vector3.Dot(rb.linearVelocity, transform.right);
+        rb.linearVelocity = transform.right * driftSpeed + lateral;
+    }
+
     // Calculate camera-relative steering.
     public override void AddMovement(float inputForward, float inputUp, float inputRight)
     {
@@ -89,6 +122,10 @@ public class Wheeler : Movement
         }
         forward = rawForward;
     }
+    public override void PerformGroundCheck()
+    {
+        
+    }
 
     public override void ApplyAnimation()
     {
@@ -106,36 +143,6 @@ public class Wheeler : Movement
         Vector3 flatForward = Vector3.ProjectOnPlane(forward, Vector3.up).normalized;
         return Vector3.SignedAngle(flatForward, forward, transform.right);
     }
-
-    void FixedUpdate()
-    {
-        ApplyDriveForce();        // translation
-        ApplyTurnForce();              // yaw
-        ApplyBalanceTorque();       // self-righting
-
-        // Clamp velocity
-        
-        Vector3 horizontalVel = Vector3.ProjectOnPlane(rb.linearVelocity, Vector3.up);
-
-        if (horizontalVel.magnitude > maxSpeed * BoostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale)
-        {
-            Vector3 clampedHorizontal = horizontalVel.normalized * maxSpeed * BoostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale;
-            rb.linearVelocity = clampedHorizontal + Vector3.up * rb.linearVelocity.y;
-        }
-
-
-        // clamp drift
-        float maxDriftSpeed = 1;
-        float driftSpeed = Vector3.Dot(rb.linearVelocity, transform.right);
-
-        driftSpeed = Mathf.Clamp(driftSpeed, -maxDriftSpeed, maxDriftSpeed);
-
-        Vector3 lateral = rb.linearVelocity - transform.right * Vector3.Dot(rb.linearVelocity, transform.right);
-        rb.linearVelocity = transform.right * driftSpeed + lateral;
-
-
-    }
-
 
     bool IsGrounded()
     {

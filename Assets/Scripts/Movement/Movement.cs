@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public abstract class Movement : MonoBehaviour
 {
@@ -129,19 +130,31 @@ public abstract class Movement : MonoBehaviour
         cameraController.Rotate(x, y);
     }
 
+    protected virtual void Update()
+    {
+        ApplyAnimation();
+    }
+
     protected virtual void FixedUpdate()
     {
         if (Time.fixedDeltaTime > 0)
         {
             Vector3 deltaPos = (transform.position - playerPosition);
-            Debug.Log($"Transform pos - playerPos = ({deltaPos.x}, {deltaPos.y}, {deltaPos.z})");
+            //Debug.Log($"Transform pos - playerPos = ({deltaPos.x}, {deltaPos.y}, {deltaPos.z})");
             actualVelocity = Vector3.Lerp(actualVelocity, deltaPos / Time.fixedDeltaTime, Time.fixedDeltaTime * 10);
         }
         playerPosition = transform.position;
+
+        PerformGroundCheck();
     }
 
     /*  moves the player rigidbody */
     public virtual void AddMovement(float forward, float up, float right)
+    {
+        
+    }
+
+    public virtual void PerformGroundCheck()
     {
         
     }

@@ -211,6 +211,11 @@ public class Racer : MonoBehaviour, IRecordable
             animEvents.movement = movement;
             anim.speed = movement.PermanentSpeedScale;
             anim.SetInteger("movement_mode", (int)movementMode % 6);
+
+            raceDataRecorder?.RecordEventData(new SetMovementModeEvent(0,
+                                                                       Time.time,
+                                                                       RecordReplayId,
+                                                                       movementMode));
         }
     }
 
@@ -449,12 +454,9 @@ public class Racer : MonoBehaviour, IRecordable
 
     public void Jump()
     {
-        raceDataRecorder?.RecordEventData(new ReplayEvent(ReplayEventType.Jump,
-                                                          0,
-                                                          Time.time,
-                                                          RecordReplayId,
-                                                          Vector3.zero,
-                                                          Quaternion.identity));
+        raceDataRecorder?.RecordEventData(new JumpEvent(0,
+                                                        Time.time,
+                                                        RecordReplayId));
     }
 
     public bool isGrounded()

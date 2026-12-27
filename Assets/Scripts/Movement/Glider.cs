@@ -40,6 +40,36 @@ public class Glider : Movement
         base.OnDisable();
         SetGlider(false);
     }
+    
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();        
+        
+        if (gliding)
+        {
+            // lift = local forward speed * cos(angle off of the xy plane) * lift factor * cos(roll angle)
+            Vector3 lift = Vector3.Project(rb.linearVelocity, characterMesh.forward) * Mathf.Cos(Vector3.Angle(characterMesh.forward, Vector3.forward)) * liftFactor * Mathf.Cos(Vector3.Angle(characterMesh.right, Vector3.right));
+            Vector3 verticalDragAmount = - Vector3.Project(rb.linearVelocity, characterMesh.up) * dragFactor;
+            if (verticalDragAmount.y < 0)
+            {
+                verticalDragAmount *= 2;
+            }
+
+            // apply lift and vertical drag
+            rb.AddForce(Time.fixedDeltaTime * lift.magnitude * characterMesh.up + verticalDragAmount * Time.fixedDeltaTime);
+            
+        }
+        else if (!(racer is NPC) && !Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.5f, 0)))
+        {
+            BeginGliding();
+            landable = true;
+        }
+    }
 
     public virtual void SetGlider(bool enabled)
     {
@@ -114,23 +144,28 @@ public class Glider : Movement
                 characterMesh.RotateAround(racer.hips.position, racer.hips.right, pitchSpeed * right * Time.deltaTime);
                 characterMesh.RotateAround(racer.hips.position, racer.hips.up, rollSpeed * - forward * Time.deltaTime);
             }
-            RaycastHit hit;
             
-            bool castResult = Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit);
-            // allow exception to NPC who were previously wheeling because sometimes they zoom through the gliders so fast that they somehow never become landable
-            if ((landable || (racer is NPC && racer.prevMovementMode == Movement.Mode.Wheeling)) && castResult)
-            {
-                characterMesh.position = transform.position;
-                characterMesh.localEulerAngles = new Vector3(0, characterMesh.localEulerAngles.y, 0);
-                rb.linearDamping = 0;
-                Land();
-            }
         }
         // blend speed in animator to match pace of footsteps
         // normal movement (character moves independent of camera)
         
 
         ApplyAnimation();
+    }
+
+    public override void PerformGroundCheck()
+    {     
+        RaycastHit hit;
+            
+        bool castResult = Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit);
+        // allow exception to NPC who were previously wheeling because sometimes they zoom through the gliders so fast that they somehow never become landable
+        if ((landable || (racer is NPC && racer.prevMovementMode == Movement.Mode.Wheeling)) && castResult)
+        {
+            characterMesh.position = transform.position;
+            characterMesh.localEulerAngles = new Vector3(0, characterMesh.localEulerAngles.y, 0);
+            rb.linearDamping = 0;
+            Land();
+        }
     }
 
     public override void ApplyAnimation()
@@ -172,30 +207,6 @@ public class Glider : Movement
     {
         yield return null;
         rb.AddForce(Vector3.up * jumpForce + characterMesh.transform.forward * jumpForce);
-    }
-
-    // Handle the gliding in the physics loop
-    void FixedUpdate()
-    {
-        if (gliding)
-        {
-            // lift = local forward speed * cos(angle off of the xy plane) * lift factor * cos(roll angle)
-            Vector3 lift = Vector3.Project(rb.linearVelocity, characterMesh.forward) * Mathf.Cos(Vector3.Angle(characterMesh.forward, Vector3.forward)) * liftFactor * Mathf.Cos(Vector3.Angle(characterMesh.right, Vector3.right));
-            Vector3 verticalDragAmount = - Vector3.Project(rb.linearVelocity, characterMesh.up) * dragFactor;
-            if (verticalDragAmount.y < 0)
-            {
-                verticalDragAmount *= 2;
-            }
-
-            // apply lift and vertical drag
-            rb.AddForce(Time.fixedDeltaTime * lift.magnitude * characterMesh.up + verticalDragAmount * Time.fixedDeltaTime);
-            
-        }
-        else if (!(racer is NPC) && !Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.5f, 0)))
-        {
-            BeginGliding();
-            landable = true;
-        }
     }
 
     // Without this, when the racer first takes off, the raycast in AddMovement that

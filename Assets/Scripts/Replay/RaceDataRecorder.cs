@@ -109,7 +109,7 @@ public class RaceDataRecorder : MonoBehaviour
         recordables.Remove(recordableToDelete);
     }
 
-    public void RecordEventData(ReplayEvent replayEvent)
+    public void RecordEventData(IReplayEvent replayEvent)
     {
         replayEvent.SerializeIntoBuffer(ref eventDataBuffer, ref eventBufferIndex);
     }

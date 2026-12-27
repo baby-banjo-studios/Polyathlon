@@ -22,6 +22,16 @@ public class Run : Movement
         smoothSpeed = rb.linearVelocity.magnitude;
     }
 
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+    }
+
     /*  moves the player rigidbody */
     public override void AddMovement(float forward, float up, float right)
     {
@@ -68,7 +78,15 @@ public class Run : Movement
                 smoothSpeed = Mathf.Lerp(smoothSpeed, 0, Time.deltaTime*8);
             }
         }
-    
+
+        // blend speed in animator to match pace of footsteps
+        // normal movement (character moves independent of camera)
+        ApplyAnimation();
+        //Debug.Log("velocity" + velocity);
+    }
+
+    public override void PerformGroundCheck()
+    {
         // if the player landed, enable another jump
         if (!grounded)
         {
@@ -84,10 +102,6 @@ public class Run : Movement
                 StartCoroutine(PreventJumpLock());
             }
         }
-        // blend speed in animator to match pace of footsteps
-        // normal movement (character moves independent of camera)
-        ApplyAnimation();
-        //Debug.Log("velocity" + velocity);
     }
 
     public override void ApplyAnimation()

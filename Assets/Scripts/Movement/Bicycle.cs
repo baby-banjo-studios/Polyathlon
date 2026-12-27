@@ -63,6 +63,16 @@ public class Bicycle : Movement
         base.OnDisable();
         bike.SetActive(false);
     }
+    
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+    }
 
     public override void AddMovement(float forward, float up, float right)
     {
@@ -128,6 +138,11 @@ public class Bicycle : Movement
         }
 
         ApplyAnimation();
+    }
+
+    public override void PerformGroundCheck()
+    {
+        
     }
 
     public override void ApplyAnimation()

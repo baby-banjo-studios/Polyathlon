@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 
 public class ScriptedRacer : MonoBehaviour, IReplayable
 {
@@ -168,13 +169,43 @@ public class ScriptedRacer : MonoBehaviour, IReplayable
         rb.linearVelocity = SerializationUtility.ReadVector3(ref buffer, ref offset);
     }
 
-    public void LoadEvent(ref ReplayEvent replayEvent)
+    public void LoadEvent(ref IReplayEvent replayEvent)
     {
-        switch (replayEvent.eventType)
+        switch (replayEvent.Header.eventType)
         {
             case ReplayEventType.Jump:
                 {
+                    Debug.Log("Loading JUMP event");
                     anim.SetTrigger("jump");
+                }
+                break;
+            case ReplayEventType.Die:
+                {
+                    
+                }
+                break;
+            case ReplayEventType.Revive:
+                {
+                    
+                }
+                break;
+            case ReplayEventType.SetMovementMode:
+                {
+                    Debug.Log("Loading SET MOVEMENT MODE event");
+                    if (replayEvent is SetMovementModeEvent smme)
+                    {
+                        SetMovementMode(smme.movementMode);
+                    }
+                }
+                break;
+            // case ReplayEventType.ObtainItem:
+            //     {
+                    
+            //     }
+            //     break;
+            case ReplayEventType.UseItem:
+                {
+                    
                 }
                 break;
         }

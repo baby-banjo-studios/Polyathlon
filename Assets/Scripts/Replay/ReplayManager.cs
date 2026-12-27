@@ -102,13 +102,8 @@ public class ReplayManager : MonoBehaviour
                 reader.Read(readBuffer, 0, eventLength);
                 while (readIndex < eventLength)
                 {
-                    ReplayEvent replayEvent = new ReplayEvent((ReplayEventType)SerializationUtility.ReadInt32(ref readBuffer, ref readIndex),
-                                                              SerializationUtility.ReadInt32(ref readBuffer, ref readIndex),
-                                                              SerializationUtility.ReadFloat32(ref readBuffer, ref readIndex),
-                                                              SerializationUtility.ReadInt32(ref readBuffer, ref readIndex),
-                                                              SerializationUtility.ReadVector3(ref readBuffer, ref readIndex),
-                                                              SerializationUtility.ReadQuaternion(ref readBuffer, ref readIndex));
-                    if (replayableLookup.TryGetValue(replayEvent.playerId, out IReplayable replayable))
+                    IReplayEvent replayEvent = ReadReplayEventFromBuffer(ref readBuffer, ref readIndex);
+                    if (replayEvent != null && replayableLookup.TryGetValue(replayEvent.Header.replayableId, out IReplayable replayable))
                     {
                         replayable.LoadEvent(ref replayEvent);
                     }
@@ -125,5 +120,19 @@ public class ReplayManager : MonoBehaviour
     public void UnregisterReplayable(IReplayable replayableToDelete)
     {
         replayableLookup.Remove(replayableToDelete.RecordReplayId);
+    }
+
+    private IReplayEvent ReadReplayEventFromBuffer(ref byte[] buffer, ref int offset)
+    {
+        ReplayEventHeader header = new ReplayEventHeader(ref buffer, ref offset);
+        switch (header.eventType)
+        {
+            case ReplayEventType.Jump:
+                return new JumpEvent(ref header);
+            case ReplayEventType.SetMovementMode:
+                return new SetMovementModeEvent(ref header,
+                                                (Movement.Mode)SerializationUtility.ReadInt32(ref buffer, ref offset)); 
+        }
+        return null;
     }
 }

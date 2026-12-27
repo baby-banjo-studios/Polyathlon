@@ -28,6 +28,16 @@ public class Noclip : Movement
 
         Land();
     }
+    
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+    }
 
     /*  moves the player rigidbody */
     public override void AddMovement(float forward, float up, float right)
@@ -78,6 +88,11 @@ public class Noclip : Movement
         }
 
         ApplyAnimation();
+    }
+
+    public override void PerformGroundCheck()
+    {
+        
     }
 
     public override void ApplyAnimation()

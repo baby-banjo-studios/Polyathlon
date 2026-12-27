@@ -36,6 +36,15 @@ public class Swim : Movement
             cameraController.SetXMinMax(0f, 60f);
         }
     }
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+    }
 
     /*  moves the player rigidbody */
     public override void AddMovement(float forward, float up, float right)
@@ -78,6 +87,11 @@ public class Swim : Movement
         }
         
        ApplyAnimation();
+    }
+
+    public override void PerformGroundCheck()
+    {
+        
     }
 
     public override void ApplyAnimation()

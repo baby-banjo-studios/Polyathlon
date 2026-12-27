@@ -49,6 +49,16 @@ public class Jetpack : Movement
         base.OnDisable();
         SetJetpack(false);
     }
+    
+    protected override void Update()
+    {
+        base.Update();
+    }
+
+    protected override void FixedUpdate()
+    {   
+        base.FixedUpdate();
+    }
 
     public virtual void SetJetpack(bool enabled)
     {
@@ -139,18 +149,23 @@ public class Jetpack : Movement
             // don't move player, just rotate
             if (forward != 0 || right != 0)
                 characterMesh.rotation = Quaternion.Lerp(characterMesh.rotation, Quaternion.LookRotation(velocity), Time.deltaTime * rotationSpeed);
-            RaycastHit hit;
-            // allow exception to NPC from landable rule because their navmesh gets messed up otherwise
-            if ((landable || racer is NPC) && Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit))
-            {
-                Land();
-                Debug.Log(gameObject.name + "has landed");
-            }
+
         }
         
         ApplyAnimation();
         
     }
+    public override void PerformGroundCheck()
+    {            
+        RaycastHit hit;
+        // allow exception to NPC from landable rule because their navmesh gets messed up otherwise
+        if ((landable || racer is NPC) && Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit))
+        {
+            Land();
+            Debug.Log(gameObject.name + "has landed");
+        }
+    }
+
 
     public override void ApplyAnimation()
     {

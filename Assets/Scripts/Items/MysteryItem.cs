@@ -24,15 +24,15 @@ public class MysteryItem : Item
             lootTable = RaceManager.CurrLootTable;
         }
 
-        float percentWinning = (float)distanceFromLast / numRacers;
-        if (lootTable != null)
-        {
-            ItemRegistry item = lootTable.GetItem(percentWinning);
-            item.itemPrefab.Pickup(racer);
-        }
-        else if (singleItemDrop != null)
+        if (singleItemDrop != null)
         {
             singleItemDrop.itemPrefab.Pickup(racer);
+        }
+        else if (lootTable != null)
+        {
+            float percentWinning = (float)distanceFromLast / numRacers;
+            ItemRegistry item = lootTable.GetItem(percentWinning);
+            item.itemPrefab.Pickup(racer);
         }
     }
 

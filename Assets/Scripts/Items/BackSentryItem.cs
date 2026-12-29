@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BackSentryItem : Item
 {
+    public override ItemType ItemType { get => ItemType.BackSentry; }
     private bool used = false;
     public override void Pickup(Racer racer)
     {

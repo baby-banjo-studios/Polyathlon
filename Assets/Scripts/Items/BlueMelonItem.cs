@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BlueMelonItem : Item
 {
+    public override ItemType ItemType { get => ItemType.BlueMelon; }
     public override void Pickup(Racer racer)
     {
         base.Pickup(racer);

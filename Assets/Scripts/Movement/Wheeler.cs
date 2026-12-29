@@ -218,9 +218,9 @@ public class Wheeler : Movement
         }
     }
 
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
-        base.Jump(hold);
+        base.Jump(hold, zeroForce);
     }
 
     public override void ApplyJumpSplosion(Vector3 force)

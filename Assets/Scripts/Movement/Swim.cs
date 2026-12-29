@@ -104,9 +104,9 @@ public class Swim : Movement
     }
     
     /*  causes the player to jump */
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
-        base.Jump(hold);
+        base.Jump(hold, zeroForce);
     }
 
     /*  grounds the player after a jump is complete */

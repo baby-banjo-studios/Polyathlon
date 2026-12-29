@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SpiedieItem : Item
 {
+    public override ItemType ItemType { get => ItemType.SpeedySauce; }
     public override void Pickup(Racer racer)
     {
         base.Pickup(racer);

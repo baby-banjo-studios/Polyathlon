@@ -17,6 +17,7 @@ public class Item : MonoBehaviour
     private bool available = true;
 
     public GameObject Child { get => child; }
+    public virtual ItemType ItemType { get => ItemType.Other; }
 
     protected virtual void Start()
     {

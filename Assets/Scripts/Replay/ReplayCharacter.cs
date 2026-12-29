@@ -1,170 +1,64 @@
+using TMPro;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.UI;
 
-public class ScriptedRacer : MonoBehaviour, IReplayable
+public class ScriptedRacer : Racer, IReplayable
 {
-    public Movement[] movementOptions;
-
-    public Transform characterMesh;
-    public Transform hips;
-    protected PlayerAnimationEvents animEvents;
-    protected Movement movement;
-    protected Ragdoll ragdoll;
-    protected BackpackMount backpackMount;
-    protected Rigidbody rb;
-    protected Animator anim;
-    protected AudioSource audioSource;
-    protected float permanentSpeedScale = 1f;
-
-    // TODO just move these out of player classes
-    [Header("Sound Effects")]
-    public AudioClip bikeSound;
-    public AudioClip waterSound;
-    public AudioClip equipSound;
-
     private ReplayManager replayManager;
 
 
-    protected void Awake()
+    protected override void Awake()
     {        
-        rb = GetComponent<Rigidbody>();
-        ragdoll = GetComponentInChildren<Ragdoll>();
-        anim = characterMesh.GetComponent<Animator>();
-        animEvents = GetComponentInChildren<PlayerAnimationEvents>();
-
-        audioSource = GetComponentInChildren<AudioSource>();
-        backpackMount = GetComponentInChildren<BackpackMount>();
+        base.Awake();
 
         replayManager = FindAnyObjectByType<ReplayManager>();
     }
 
-    protected void OnEnable()
+    protected override void OnEnable()
     {
-        replayManager?.RegisterReplayable(this);
+        // RecordReplayId = 1;
+
+        // replayManager?.RegisterReplayable(this);
+        // Debug.Log($"Registering racer {name} as replayable {RecordReplayId}");
     }
 
-    protected void OnDisable()
+    protected override void OnDisable()
     {        
         replayManager?.UnregisterReplayable(this);
     }
 
-    protected void Start() 
+    protected override void Start() 
     {
-        SetMovementMode(Movement.Mode.Running);
-        ragdoll.SetRagdoll(false);
+        base.Start();
     } 
 
-    protected void Update()
+    protected override void Update()
     {
+        // explicitly do not call base.Update() - don't want to apply movement
         movement.ApplyAnimation();
     }
 
-    public virtual void SetMovementMode(Movement.Mode mode, bool initial = false)
+    // protected override void FixedUpdate()
+    // {
+    //     movement.PerformGroundCheck();
+    // }
+
+    public override void SetMovementMode(Movement.Mode mode, bool initial = false)
     {
-        switch (mode)
-        {
-            // case MovementMode.Walking:
-            //     break;
-            case Movement.Mode.Running:
-                movement = movementOptions[(int)Movement.Mode.Running];
-                break;
-            case Movement.Mode.Jetpacking:
-                if (!(movement is Jetpack))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Jetpacking];
-                audioSource.clip = equipSound;
-                audioSource.Play();
-                break;
-            case Movement.Mode.Gliding:
-                if (!(movement is Glider))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Gliding];
-                audioSource.clip = equipSound;
-                audioSource.Play();
-                break;
-            case Movement.Mode.Swimming:
-                if (!(movement is Swim))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Swimming];
-                audioSource.clip = waterSound;
-                audioSource.Play();
-                break;
-            case Movement.Mode.Biking:
-                if (!(movement is Bicycle))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Biking];
-                audioSource.clip = bikeSound;
-                audioSource.Play();
-                break;
-            case Movement.Mode.Wheeling:
-                if (!(movement is Wheeler))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Wheeling];
-                break;
-            case Movement.Mode.Noclip:
-                if (!(movement is Noclip))
-                    movement.Land();
-                movement = movementOptions[(int)Movement.Mode.Noclip];
-                break;
-            case Movement.Mode.GetOffTheBoat:
-                movement = movementOptions[(int)Movement.Mode.Running];
-                break;
-            
-        }
-        movement.enabled = true;
-        movement.PermanentSpeedScale = permanentSpeedScale;
-        animEvents.movement = movement;
-        anim.speed = movement.PermanentSpeedScale;
-        anim.SetInteger("movement_mode", (int)mode % 6);
+        base.SetMovementMode(mode, initial);
     }
 
-    // If emphasizeTorso is true, then extra force will be added to the racer's hips
-    // when they ragdoll, preventing them from simply retaining their animation pose
-    // if hit by a laser midair
-    // When newMomentum is 0,0,0, the momentum used will be simply the character's current momentum
-    public void Die(bool emphasizeTorso, Vector3 newMomentum = default(Vector3))
+    protected override IEnumerator RevivalEnabler()
     {
-        anim.enabled = false;
-        ragdoll.SetRagdoll(true);
-        Vector3 momentum;
-        if (newMomentum == Vector3.zero)
-        {
-            //momentum = Vector3.ClampMagnitude(velocityBeforePhysicsUpdate, 30);
-            momentum = rb.linearVelocity;
-        }
-        else
-        {
-            momentum = newMomentum;
-        }
-        ragdoll.AddMomentum(momentum, emphasizeTorso);
+        // Don't do anything here - Scripted Racers will be revived via script
+        yield return null;
     }
 
-    public void Revive(bool forceRevive = false)
-    {
-        Vector3 landingPosition = hips.position;
-        ragdoll.SetRagdoll(false);
-            
-        // Re-enable components
-        anim.enabled = true;
-        rb.isKinematic = false;
-        GetComponent<Collider>().enabled = true;
-
-        // Force the position update
-        transform.position = landingPosition;
-        hips.localPosition = Vector3.zero;
-
-        Physics.SyncTransforms();
-    }
-
-    public void Land()
-    {
-         
-    }
-
-    public int RecordReplayId { get; private set; }
     public void LoadFrameData(ref byte[] buffer, ref int offset)
     {
         transform.position = SerializationUtility.ReadVector3(ref buffer, ref offset);
+        transform.rotation = SerializationUtility.ReadQuaternion(ref buffer, ref offset);
         characterMesh.rotation = SerializationUtility.ReadQuaternion(ref buffer, ref offset);
         rb.linearVelocity = SerializationUtility.ReadVector3(ref buffer, ref offset);
     }
@@ -176,17 +70,26 @@ public class ScriptedRacer : MonoBehaviour, IReplayable
             case ReplayEventType.Jump:
                 {
                     Debug.Log("Loading JUMP event");
-                    anim.SetTrigger("jump");
+                    movement.Jump(true, true);
                 }
                 break;
             case ReplayEventType.Die:
                 {
-                    
+                    Debug.Log("Loading DIE event");
+                    if (replayEvent is DieEvent de)
+                    {
+                        Die(de.emphasizeTorso, de.momentum);
+                    }
                 }
                 break;
             case ReplayEventType.Revive:
                 {
-                    
+                    Debug.Log("Loading REVIVE event");
+                    if (replayEvent is ReviveEvent re)
+                    {
+                        Revive(true);
+                        transform.position = re.position;
+                    }
                 }
                 break;
             case ReplayEventType.SetMovementMode:
@@ -205,9 +108,74 @@ public class ScriptedRacer : MonoBehaviour, IReplayable
             //     break;
             case ReplayEventType.UseItem:
                 {
-                    
+                    Debug.Log("Loading USE ITEM event");
+                    if (replayEvent is UseItemEvent uie)
+                    {
+                        ItemRegistry reg = replayManager.GetItemRegistryByType(uie.item);
+                        if (reg != null && reg.itemPrefab != null)
+                        {
+                            item = reg.itemPrefab;
+                            UseItem();
+                        }
+                    }
                 }
                 break;
         }
+    }
+
+    public override bool UseItem()
+    {
+        if (item != null)
+        {
+            ItemType itemType = item.ItemType;
+            switch (itemType)
+            {
+                case ItemType.SpeedySauce:
+                    {
+                        // speedy sauce - ok to use
+                        item.Use(this);
+                    }
+                    break;
+                case ItemType.Melon:
+                case ItemType.Propelon:
+                case ItemType.BlueMelon:
+                    {
+                        // all 3 melons - don't spawn anything, a different ReplayEvent spawns scripted melons
+                    }
+                    break;
+                case ItemType.TrafficCone:
+                    {
+                        // tentatively ok to spawn this normally
+                        item.Use(this);
+                    }
+                    break;
+                case ItemType.StopSign:
+                    {
+                        // not ok to spawn normally
+                    }
+                    break;
+                case ItemType.JumpSplosion:
+                    {
+                        // just play the animation but do not actually propel anything
+                        if (item is JumpSplosionItem jsi)
+                        {
+                            jsi.explosionRange = 0f;
+                            jsi.Use(this);
+                        }
+                    }
+                    break;
+                case ItemType.BackSentry:
+                    {
+                        // do nothing, scripted Back Sentry will be spawned
+                    }
+                    break;
+                default:
+                    {
+                        return false;                        
+                    }
+            }
+            return true;
+        }
+        return false;
     }
 }

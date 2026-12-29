@@ -141,16 +141,19 @@ public class Run : Movement
     }
     
     /* causes the player to jump */
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
-        base.Jump(hold);
+        base.Jump(hold, zeroForce);
         if (grounded && hold)
         {
-            if (Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.1f, 0)))
+            if (zeroForce || Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.1f, 0)))
             {
                 // anim.ResetTrigger("land");       
 
-                rb.AddForce(Vector3.up * jumpForce);
+                if (!zeroForce)
+                {
+                    rb.AddForce(Vector3.up * jumpForce);
+                }
                 grounded = false;
                 falling = false;
                 anim.SetTrigger("jump");

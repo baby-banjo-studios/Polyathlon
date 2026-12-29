@@ -5,11 +5,7 @@ using System.Collections.Generic;
 public class PropelonObject : MelonObject 
 {
     [SerializeField]
-    protected Transform propellor;
-    [SerializeField]
-    protected float propellorRotRate = 360f;
-    [SerializeField]
-    protected AudioSource propellerAudioSource;
+    protected PropellerRotate propeller;
     
     [SerializeField]protected float selfRotRate = 30f;
     [SerializeField]
@@ -28,10 +24,6 @@ public class PropelonObject : MelonObject
     protected override void Awake()
     {
         base.Awake();
-        if (propellor != null && propellerAudioSource == null)
-        {
-            propellerAudioSource = propellor.GetComponent<AudioSource>();
-        }
     }
 
     protected override void Start()
@@ -47,8 +39,6 @@ public class PropelonObject : MelonObject
     {       
         if (active)
         {
-            propellor.Rotate(propellorRotRate * Time.deltaTime, 0f, 0f);
-
             rb.linearVelocity = transform.forward * speed;
 
             if (target != null)
@@ -68,7 +58,7 @@ public class PropelonObject : MelonObject
         {
             active = false;
             rb.useGravity = true;
-            StartCoroutine(WindDownCoroutine());
+            propeller.WindDown();
         }
     }
 
@@ -83,25 +73,6 @@ public class PropelonObject : MelonObject
         Vector3 heading = predictedPos - transform.position;
         Quaternion rotation = Quaternion.LookRotation(heading);
         rb.MoveRotation(Quaternion.RotateTowards(transform.rotation, rotation, selfRotRate * Time.deltaTime));
-    }
-
-    private IEnumerator WindDownCoroutine()
-    {
-        float elapsedTime = 0f;
-        float startingVol = audioSource.volume;
-        while (elapsedTime <= windDownTime)
-        {
-            elapsedTime += Time.deltaTime;
-            
-            float rotRate = Mathf.Lerp(propellorRotRate, 0f, elapsedTime / windDownTime);
-            propellor.Rotate(rotRate * Time.deltaTime, 0f, 0f);
-
-            float volume = Mathf.Lerp(startingVol, 0f, elapsedTime / windDownTime);
-            propellerAudioSource.volume = volume;
-
-            yield return null;
-        }
-        propellerAudioSource.Stop();
     }
 
     private void OnDrawGizmos() {

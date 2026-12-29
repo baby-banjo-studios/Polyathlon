@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3651835746744036605}
   - component: {fileID: 2401760468824962703}
   - component: {fileID: -6870642320152884005}
+  - component: {fileID: 3442050833525903552}
   m_Layer: 2
   m_Name: MelonObject
   m_TagString: Untagged
@@ -219,6 +220,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Floater
   bob: 1
   offset: 0
+--- !u!114 &3442050833525903552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3004854501648795904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422da3332bdf9cc46a360059c9e62fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecordableProp
 --- !u!1001 &1267250885061103460
 PrefabInstance:
   m_ObjectHideFlags: 0

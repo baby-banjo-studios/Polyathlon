@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BananaItem : Item
 {
+    public override ItemType ItemType { get => ItemType.TrafficCone; }
     public override void Pickup(Racer racer)
     {
         base.Pickup(racer);

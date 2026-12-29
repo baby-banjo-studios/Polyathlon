@@ -177,15 +177,18 @@ public class Glider : Movement
     }
     
     /*  causes the player to toggle their glider */
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
-        base.Jump(hold);
+        base.Jump(hold, zeroForce);
         if (grounded)
         {
             if (racer is NPC || Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0)))
             {
                 BeginGliding();
-                StartCoroutine(JumpAtNextFrame());
+                if (!zeroForce)
+                {
+                    StartCoroutine(JumpAtNextFrame());
+                }
                 StartCoroutine(PreventFalseLanding(racer is NPC ? 0.5f : 0.2f));
             }
         }
@@ -252,7 +255,7 @@ public class Glider : Movement
         }
         else
         {
-            cameraController.ResetXMinMax();
+            cameraController?.ResetXMinMax();
         }
     }
 

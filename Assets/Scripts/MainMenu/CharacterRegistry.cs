@@ -16,6 +16,7 @@ public class CharacterRegistry : ScriptableObject, IPolypediaEntry
     //public GameObject model;    
     public GameObject playerObj;
     public GameObject npcObj;
+    public GameObject scriptedObj;
     public GameObject previewObj;
 
 }

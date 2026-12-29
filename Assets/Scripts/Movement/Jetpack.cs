@@ -159,7 +159,7 @@ public class Jetpack : Movement
     {            
         RaycastHit hit;
         // allow exception to NPC from landable rule because their navmesh gets messed up otherwise
-        if ((landable || racer is NPC) && Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit))
+        if ((landable || racer is NPC || racer is ScriptedRacer) && Physics.Linecast(transform.position + new Vector3(0, 0.1f, 0), transform.position + new Vector3(0, -0.2f, 0), out hit))
         {
             Land();
             Debug.Log(gameObject.name + "has landed");
@@ -176,9 +176,9 @@ public class Jetpack : Movement
     }
     
     /*  causes the player to fire their jetpack */
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
-        base.Jump(hold);
+        base.Jump(hold, zeroForce);
         if (!hold)
         {
             // shut down the jetpack
@@ -187,7 +187,7 @@ public class Jetpack : Movement
         else
         {
             // Start firing the jetpack
-            StartCoroutine(JetpackThrust());    
+            StartCoroutine(JetpackThrust(zeroForce ? 0f : jetpackForce));    
         }
         if (grounded && hold)
         {
@@ -200,7 +200,7 @@ public class Jetpack : Movement
     }
 
     // Handle the jetpack thrusting
-    private IEnumerator JetpackThrust()
+    private IEnumerator JetpackThrust(float thurstForce)
     {
         // no need to restart the coroutine if we've already started it
         if (fireJetpack)
@@ -218,8 +218,8 @@ public class Jetpack : Movement
         // INTERRUPTABLE: if fireJetpack is false, exit
         while(fireJetpack && !racer.IsDead())
         {
-            rb.AddForce(racer.BackpackMount.jetpack.transform.transform.up * jetpackForce * Time.deltaTime * boostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale);
-            Vector3 clampedVelocity = Vector3.ClampMagnitude(rb.linearVelocity, jetpackSpeed * boostSpeedScale * PhysicalSpeedScale);
+            rb.AddForce(racer.BackpackMount.jetpack.transform.transform.up * thurstForce * Time.deltaTime * boostSpeedScale * PermanentSpeedScale * PhysicalSpeedScale);
+            Vector3 clampedVelocity = Vector3.ClampMagnitude(rb.linearVelocity, thurstForce * boostSpeedScale * PhysicalSpeedScale);
             if (launched)
             {
                 if (launchElapsedTime > launchDuration)
@@ -298,7 +298,7 @@ public class Jetpack : Movement
         }
         else
         {
-            cameraController.ResetXMinMax();
+            cameraController?.ResetXMinMax();
         }
     }
 

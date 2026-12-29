@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class StopSignItem : Item
 {
+    public override ItemType ItemType { get => ItemType.StopSign; }
     public override void Pickup(Racer racer)
     {
         base.Pickup(racer);

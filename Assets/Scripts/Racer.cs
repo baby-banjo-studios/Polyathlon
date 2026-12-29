@@ -86,7 +86,16 @@ public class Racer : MonoBehaviour, IRecordable
 
     protected virtual void OnEnable()
     {
-        raceDataRecorder?.RegisterRecordable(this);
+        // if (raceDataRecorder != null)
+        // {
+        //     RecordReplayId = raceDataRecorder.RegisterRecordable(this);
+        //     raceDataRecorder.RecordEventData(new CreateRacerEvent(0,
+        //                                                           Time.time,
+        //                                                           RecordReplayId,
+        //                                                           name,
+        //                                                           transform.position,
+        //                                                           transform.rotation));
+        // }
     }
 
     protected virtual void OnDisable()
@@ -96,6 +105,18 @@ public class Racer : MonoBehaviour, IRecordable
 
     protected virtual void Start() 
     {
+
+        if (raceDataRecorder != null && RecordReplayId == 0)
+        {
+            RecordReplayId = raceDataRecorder.RegisterRecordable(this);
+            raceDataRecorder.RecordEventData(new CreateRacerEvent(0,
+                                                                  Time.time,
+                                                                  RecordReplayId,
+                                                                  gameObject.name,
+                                                                  transform.position,
+                                                                  transform.rotation));
+        }
+        
         ragdoll.SetRagdoll(false);
         SetMovementMode(movementMode, true);
     } 
@@ -255,6 +276,12 @@ public class Racer : MonoBehaviour, IRecordable
                 
             }
             StartCoroutine(RevivalEnabler());
+
+            raceDataRecorder?.RecordEventData(new DieEvent(0,
+                                                           Time.time,
+                                                           RecordReplayId,
+                                                           momentum,
+                                                           emphasizeTorso));
         }
     }
 
@@ -320,6 +347,11 @@ public class Racer : MonoBehaviour, IRecordable
             Physics.SyncTransforms();
 
             dead = false;
+
+            raceDataRecorder?.RecordEventData(new ReviveEvent(0,
+                                                              Time.time,
+                                                              RecordReplayId,
+                                                              transform.position));
         }
     }
 
@@ -333,6 +365,22 @@ public class Racer : MonoBehaviour, IRecordable
     public virtual void EquipItem(Item item)
     {
         this.item = item;
+    }
+
+    public virtual bool UseItem()
+    {
+        if (!dead && item != null)
+        {
+            ItemType itemType = item.ItemType;
+            item.Use(this);
+            raceDataRecorder?.RecordEventData(new UseItemEvent(0,
+                                                               Time.time,
+                                                               RecordReplayId,
+                                                               itemType));
+
+            return true;
+        }
+        return false;
     }
 
     public virtual void SpeedBoost(float magnitude = 2f, float duration = 5f)
@@ -469,11 +517,19 @@ public class Racer : MonoBehaviour, IRecordable
         movement.Land();
     }
 
-    public int RecordReplayId { get; private set; }
+    public int RecordReplayId { get; set; }
     public void RecordFrameData(ref byte[] buffer, ref int offset)
     {
+        // // sentinel - in case data cannot be read back later
+        // SerializationUtility.WriteInt32(sizeof(int) + 
+        //                                 3*sizeof(float) + 
+        //                                 4*sizeof(float) + 
+        //                                 4*sizeof(float) + 
+        //                                 3*sizeof(float), ref buffer, ref offset);
+        // // actual data
         SerializationUtility.WriteInt32(RecordReplayId, ref buffer, ref offset);
         SerializationUtility.WriteVector3(transform.position, ref buffer, ref offset);
+        SerializationUtility.WriteQuaternion(transform.rotation, ref buffer, ref offset);
         SerializationUtility.WriteQuaternion(characterMesh.rotation, ref buffer, ref offset);
         SerializationUtility.WriteVector3(rb.linearVelocity, ref buffer, ref offset);
     }

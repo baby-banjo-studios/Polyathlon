@@ -165,7 +165,7 @@ public abstract class Movement : MonoBehaviour
     }
 
     /*  causes the player to jump */
-    public virtual void Jump(bool hold)
+    public virtual void Jump(bool hold, bool zeroForce = false)
     {
         racer.Revive();
     }
@@ -180,7 +180,7 @@ public abstract class Movement : MonoBehaviour
     public virtual void Land()
     {
         grounded = true;
-        if (launched)
+        if (launched) 
         {
             launched = false;
             rb.linearVelocity = rb.linearVelocity.normalized * maxSpeed;

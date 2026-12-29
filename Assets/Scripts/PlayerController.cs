@@ -71,12 +71,9 @@ public class PlayerController : Racer
             {
                 RaceManager.RespawnPlayer(this);
             }
-            else if (!dead && canMove && item != null)
+            else if (canMove)
             {
-                if (ctx.performed)
-                {
-                    item.Use(this);
-                }
+                UseItem();
             }
         }
     }
@@ -177,7 +174,10 @@ public class PlayerController : Racer
         if (canMove && !RaceManager.IsPaused)
         {
             if (ctx.performed)
+            {
+                Jump();
                 movement.Jump(true);
+            }
             else if (ctx.canceled)
                 movement.Jump(false);
         }
@@ -211,7 +211,10 @@ public class PlayerController : Racer
         if (canMove && !RaceManager.IsPaused)
         {
             if (ctx.performed)
+            {
+                Jump();
                 movement.Jump(true);
+            }
             else if (ctx.canceled)
                 movement.Jump(false);
         }

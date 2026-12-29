@@ -15,6 +15,8 @@ public class RaceDataRecorder : MonoBehaviour
     private int frameBufferIndex;
     private int eventBufferIndex;
     private Int32 frameCount;
+
+    private Int32 nextReplayId = 1;
     
     private void Awake()
     {
@@ -76,32 +78,34 @@ public class RaceDataRecorder : MonoBehaviour
         {   
             if (!RaceManager.IsPaused && !RaceManager.IsPhotoMode)
             {
-                // poll all racers for Frame Data
-                frameBufferIndex = 0;
 
+                // first process all event data pushed from this frame
+                // buffer should already be processed
+                writer.Write(eventBufferIndex);
+                writer.Write(eventDataBuffer, 0, eventBufferIndex);
+                eventBufferIndex = 0;
+
+                // now poll all racers for frame data
+                frameBufferIndex = 0;
                 foreach (IRecordable recordable in recordables)
                 {
                     recordable.RecordFrameData(ref frameDataBuffer, ref frameBufferIndex);
                 }
-
-                writer.Write(frameCount);                   // frame counter, might be unnecessary
+                writer.Write(frameCount);                        // frame counter, might be unnecessary
                 writer.Write(frameBufferIndex);                  // length of frame in bytes (excluding counter and length)
                 writer.Write(frameDataBuffer, 0, frameBufferIndex); // frame data
                 
                 frameCount++;
 
-                // now process all event data pushed from this frame
-                // buffer should already be processed
-                writer.Write(eventBufferIndex);
-                writer.Write(eventDataBuffer, 0, eventBufferIndex);
-                eventBufferIndex = 0;
+                
             }
         }
     }  
 
-    public void RegisterRecordable(IRecordable recordableToAdd)
+    public int RegisterRecordable(IRecordable recordableToAdd)
     {
         recordables.Add(recordableToAdd);
+        return nextReplayId++;
     }
 
     public void UnregisterRecordable(IRecordable recordableToDelete)

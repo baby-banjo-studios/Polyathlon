@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class JumpSplosionItem : Item
 {    
+    public override ItemType ItemType { get => ItemType.JumpSplosion; }
     public float explosionRange;
     public float opponentForce;
     public float playerForce;

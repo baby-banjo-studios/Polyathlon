@@ -7,6 +7,9 @@ using UnityEngine;
 public class ReplayManager : MonoBehaviour
 {
     public ReplayRecording dataFile;
+    public LootTable itemLookup;
+    public CharacterList characterList;
+    public List<GameObject> spawnables;
 
     private Dictionary<int, IReplayable> replayableLookup = new Dictionary<int, IReplayable>();
 
@@ -81,6 +84,34 @@ public class ReplayManager : MonoBehaviour
         {   
             if (!RaceManager.IsPaused && !RaceManager.IsPhotoMode)
             {
+                // read all events
+                readIndex = 0;
+                int eventLength = reader.ReadInt32();
+                reader.Read(readBuffer, 0, eventLength);
+                while (readIndex < eventLength)
+                {
+                    IReplayEvent replayEvent = ReadReplayEventFromBuffer(ref readBuffer, ref readIndex);
+                    if (replayEvent == null)
+                    {
+                        Debug.LogError("Failed to read event");
+                        continue;
+                    }
+                    // spawn prop - does not act on an existing replayable
+                    if (replayEvent.Header.eventType == ReplayEventType.SpawnProp)
+                    {
+                        SpawnReplayable((SpawnPropEvent)replayEvent);
+                    }
+                    else if (replayEvent.Header.eventType == ReplayEventType.CreateRacer)
+                    {
+                        SpawnRacer((CreateRacerEvent)replayEvent);
+                    }
+                    // everything else - modifies an existing replayable
+                    else if (replayEvent != null && replayableLookup.TryGetValue(replayEvent.Header.replayableId, out IReplayable replayable))
+                    {
+                        replayable.LoadEvent(ref replayEvent);
+                    }
+                }
+
                 // record all racers
                 readIndex = 0;
 
@@ -94,18 +125,6 @@ public class ReplayManager : MonoBehaviour
                     if (replayableLookup.TryGetValue(replayableId, out IReplayable replayable))
                     {
                         replayable.LoadFrameData(ref readBuffer, ref readIndex);
-                    }
-                }
-
-                readIndex = 0;
-                int eventLength = reader.ReadInt32();
-                reader.Read(readBuffer, 0, eventLength);
-                while (readIndex < eventLength)
-                {
-                    IReplayEvent replayEvent = ReadReplayEventFromBuffer(ref readBuffer, ref readIndex);
-                    if (replayEvent != null && replayableLookup.TryGetValue(replayEvent.Header.replayableId, out IReplayable replayable))
-                    {
-                        replayable.LoadEvent(ref replayEvent);
                     }
                 }
             }
@@ -127,12 +146,100 @@ public class ReplayManager : MonoBehaviour
         ReplayEventHeader header = new ReplayEventHeader(ref buffer, ref offset);
         switch (header.eventType)
         {
+            case ReplayEventType.CreateRacer:
+                {
+                    return new CreateRacerEvent(ref header,
+                                                SerializationUtility.ReadString(ref buffer, ref offset),
+                                                SerializationUtility.ReadVector3(ref buffer, ref offset),
+                                                SerializationUtility.ReadQuaternion(ref buffer, ref offset));
+                }
             case ReplayEventType.Jump:
-                return new JumpEvent(ref header);
+                {
+                    return new JumpEvent(ref header);
+                }
+            case ReplayEventType.Die:
+                {
+                    return new DieEvent(ref header,
+                                        SerializationUtility.ReadVector3(ref buffer, ref offset),
+                                        SerializationUtility.ReadBool(ref buffer, ref offset));
+                }
+            case ReplayEventType.Revive:
+                {
+                    return new ReviveEvent(ref header,
+                                           SerializationUtility.ReadVector3(ref buffer, ref offset));
+                }
             case ReplayEventType.SetMovementMode:
-                return new SetMovementModeEvent(ref header,
-                                                (Movement.Mode)SerializationUtility.ReadInt32(ref buffer, ref offset)); 
+                {
+                    return new SetMovementModeEvent(ref header,
+                                                    (Movement.Mode)SerializationUtility.ReadInt32(ref buffer, ref offset)); 
+                }
+            case ReplayEventType.UseItem:
+                {
+                    return new UseItemEvent(ref header,
+                                            (ItemType)SerializationUtility.ReadInt32(ref buffer, ref offset)); 
+                }
+            case ReplayEventType.SpawnProp:
+                {
+                    return new SpawnPropEvent(ref header,
+                                              (SpawnablePropType)SerializationUtility.ReadInt32(ref buffer, ref offset),
+                                              SerializationUtility.ReadVector3(ref buffer, ref offset),
+                                              SerializationUtility.ReadQuaternion(ref buffer, ref offset)); 
+                }
+            case ReplayEventType.DeleteProp:
+                {
+                    return new DeletePropEvent(ref header); 
+                }
+            case ReplayEventType.ProjectileImpact:
+                {
+                    return new ProjectileImpactEvent(ref header); 
+                }
         }
         return null;
+    }
+
+    public ItemRegistry GetItemRegistryByType(ItemType itemType)
+    {
+        foreach (ItemRegistry reg in itemLookup.GetAllItems())
+        {
+            if (reg.itemPrefab.ItemType == itemType)
+            {
+                return reg;
+            }
+        }
+        return null;
+    }
+
+    private void SpawnRacer(CreateRacerEvent createRacerEvent)
+    {
+        string actualName = createRacerEvent.characterName;
+        foreach (CharacterRegistry reg in characterList.GetCharacters())
+        {
+            if (actualName.StartsWith(reg.displayName))
+            {
+                GameObject spawnedCharObj = Instantiate(reg.scriptedObj);
+                if (spawnedCharObj.TryGetComponent(out ScriptedRacer scriptedRacer))
+                {
+                    scriptedRacer.RecordReplayId = createRacerEvent.Header.replayableId;
+                    RegisterReplayable(scriptedRacer);
+                    Debug.Log($"Registering racer {spawnedCharObj.name} as replayable {scriptedRacer.RecordReplayId}");
+                }
+            }
+        }
+    }
+
+    private void SpawnReplayable(SpawnPropEvent spawnPropEvent)
+    {
+        Debug.Log("Loading SPAWN PROP event");
+        int propIndex = (int)spawnPropEvent.prop;
+        if (propIndex >= 0 && propIndex < spawnables.Count)
+        {
+            GameObject spawnedPropObj = Instantiate(spawnables[propIndex], spawnPropEvent.position, spawnPropEvent.rotation);
+            if (spawnedPropObj.TryGetComponent(out ScriptedProp scriptedProp))
+            {
+                scriptedProp.RecordReplayId = spawnPropEvent.Header.replayableId;
+                RegisterReplayable(scriptedProp);
+                Debug.Log($"Registering prop {spawnedPropObj.name} as replayable {scriptedProp.RecordReplayId}");
+            }
+        }
     }
 }

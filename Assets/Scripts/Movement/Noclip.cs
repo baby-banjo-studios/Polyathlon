@@ -103,7 +103,7 @@ public class Noclip : Movement
         anim.SetFloat("speed", speed / PhysicalSpeedScale, dampTime, Time.deltaTime);
     }
     
-    public override void Jump(bool hold)
+    public override void Jump(bool hold, bool zeroForce = false)
     {
         
     }

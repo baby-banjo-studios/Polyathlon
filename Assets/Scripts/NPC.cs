@@ -258,16 +258,22 @@ public class NPC : Racer
         base.EquipItem(item);
         if (item != null)
         {
-            StartCoroutine(UseItem());
+            StartCoroutine(DelayUseItem());
         }
     }
 
-    private IEnumerator UseItem()
+    private IEnumerator DelayUseItem()
     {
         float s = Random.Range(0.2f, 10f);
         yield return new WaitForSeconds(s);
         if (item != null)
-            item.Use(this);
+        {
+            // if unable to use item (ie if dead) wait a little longer and try again
+            if (!UseItem())
+            {
+                StartCoroutine(DelayUseItem());
+            }
+        }
     }
 
     public override void SetPermanentSpeedScale(float magnitude)

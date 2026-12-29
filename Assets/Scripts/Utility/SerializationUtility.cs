@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Text;
 using UnityEngine;
 
 public class SerializationUtility
@@ -34,6 +35,10 @@ public class SerializationUtility
         BinaryPrimitives.WriteUInt16LittleEndian(buffer.AsSpan(offset), value);
         offset += sizeof(UInt16);
     }
+    public static void WriteBool(bool value, ref byte[] buffer, ref int offset)
+    {
+        buffer[offset++] = value ? (byte)1 : (byte)0;
+    }
     public static void WriteByte(byte value, ref byte[] buffer, ref int offset)
     {
         buffer[offset++] = value;
@@ -60,6 +65,12 @@ public class SerializationUtility
         WriteFloat32(value.y, ref buffer, ref offset);
         WriteFloat32(value.z, ref buffer, ref offset);
         WriteFloat32(value.w, ref buffer, ref offset);
+    }
+    public static void WriteStringNullTerminated(string value, ref byte[] buffer, ref int offset)
+    {
+        WriteInt32(value.Length, ref buffer, ref offset);
+        Encoding.UTF8.GetBytes(value, 0, value.Length, buffer, offset);
+        offset += value.Length;
     }
 
     public static Int64 ReadInt64(ref byte[] buffer, ref int offset)
@@ -98,6 +109,10 @@ public class SerializationUtility
         offset += sizeof(UInt16);
         return value;
     }
+    public static bool ReadBool(ref byte[] buffer, ref int offset)
+    {
+        return buffer[offset++] == 1;
+    }
     public static byte ReadByte(ref byte[] buffer, ref int offset)
     {
         return buffer[offset++];
@@ -126,5 +141,13 @@ public class SerializationUtility
                               ReadFloat32(ref buffer, ref offset),
                               ReadFloat32(ref buffer, ref offset),
                               ReadFloat32(ref buffer, ref offset));
+    }
+
+    public static string ReadString(ref byte[] buffer, ref int offset)
+    {
+        int len = ReadInt32(ref buffer, ref offset);
+        string value = Encoding.UTF8.GetString(buffer, offset, len);
+        offset += len;
+        return value;
     }
 }

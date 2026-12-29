@@ -13,6 +13,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: PropelonObject
       objectReference: {fileID: 0}
+    - target: {fileID: 3442050833525903552, guid: 9dcfa4a8db634704d8c27a4edc00b02e,
+        type: 3}
+      propertyPath: spawnablePropType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6666681226535878776, guid: 9dcfa4a8db634704d8c27a4edc00b02e,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -76,6 +81,10 @@ PrefabInstance:
         type: 3}
       insertIndex: 3
       addedObject: {fileID: 7306040859647639542}
+    - targetCorrespondingSourceObject: {fileID: 3004854501648795904, guid: 9dcfa4a8db634704d8c27a4edc00b02e,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3085833887438418925}
   m_SourcePrefab: {fileID: 100100000, guid: 9dcfa4a8db634704d8c27a4edc00b02e, type: 3}
 --- !u!4 &5437556269440972657 stripped
 Transform:
@@ -102,18 +111,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 0}
+  source: {fileID: 0}
+  throwSounds: []
   impactSounds:
   - {fileID: 8300000, guid: e58e8eea6fba87c4c86d09bfc70ee463, type: 3}
   - {fileID: 8300000, guid: 0c0218c3abbbbe541a5ba6a9e0da6aae, type: 3}
   - {fileID: 8300000, guid: 6f962786fe8c6434a839482ccd0e9c71, type: 3}
-  propellor: {fileID: 1079179996723038414}
-  propellorRotRate: 720
-  propellerAudioSource: {fileID: 3279673213084238279}
+  propeller: {fileID: 3085833887438418925}
   selfRotRate: 360
   speed: 10
   maxDistancePredict: 100
   minDistancePredict: 5
   maxTimePrediction: 5
+  windDownTime: 5
+--- !u!114 &3085833887438418925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8305287829281058543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f82cc6417218dc4aae60c62061117e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PropellorRotate
+  propellor: {fileID: 1079179996723038414}
+  rotRate: 720
+  audioSource: {fileID: 3279673213084238279}
   windDownTime: 5
 --- !u!1001 &8525544594524711620
 PrefabInstance:
@@ -230,7 +255,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1955823057381937147, guid: 974d1bdff93c59f4bb960ba7f08a44af,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: d9cc2a5c0b47afb439ae7403f051872a, type: 3}
+  m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d9cc2a5c0b47afb439ae7403f051872a, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1

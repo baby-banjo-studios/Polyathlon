@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PropelonItem : Item
 {
+    public override ItemType ItemType { get => ItemType.Propelon; }
     public override void Pickup(Racer racer)
     {
         base.Pickup(racer);

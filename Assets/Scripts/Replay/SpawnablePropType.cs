@@ -5,4 +5,9 @@ public enum SpawnablePropType
     BlueMelon,
     LaserBolt,
     MiniLaserBolt,
+    Bird_BlueJay,
+    Bird_Cardinal,
+    Bird_Crow,
+    Bird_LittleBird,
+    Bird_Robin
 }

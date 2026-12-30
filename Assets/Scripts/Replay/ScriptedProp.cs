@@ -3,26 +3,17 @@ using UnityEngine;
 public class ScriptedProp : MonoBehaviour, IReplayable
 {
     protected Rigidbody rb;
-    protected ReplayManager replayManager;
     public int RecordReplayId { get; set; }
 
     
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        replayManager = FindAnyObjectByType<ReplayManager>();
     }
-
-    // protected virtual void OnEnable()
-    // {
-    //     replayManager?.RegisterReplayable(this);
-    //     Debug.Log($"Registering racer {name} as replayable {RecordReplayId}");
-    // }
 
     protected virtual void OnDisable()
     {        
-        
-        replayManager?.UnregisterReplayable(this);
+        ReplayManager.UnregisterReplayable(this);
     }
 
     public void LoadFrameData(ref byte[] buffer, ref int offset)

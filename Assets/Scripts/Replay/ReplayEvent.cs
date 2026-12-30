@@ -13,6 +13,7 @@ public enum ReplayEventType
     DeleteProp,
     SetAimTarget,
     ProjectileImpact,
+    PlaySound
 }
 
 public interface IReplayEvent
@@ -364,6 +365,30 @@ public struct ProjectileImpactEvent : IReplayEvent
     public void SerializeIntoBuffer(ref byte[] buffer, ref int offset)
     {
         Debug.Log("Writing PROJECTILE IMPACT event");
+        Header.SerializeIntoBuffer(ref buffer, ref offset);
+    }
+}
+
+public struct PlaySoundEvent : IReplayEvent
+{
+    public ReplayEventHeader Header { get; private set; }
+
+    public PlaySoundEvent(int eventIdIn,
+                                 float timestampIn,
+                                 int replayableIdIn)
+    {
+        Header = new ReplayEventHeader(ReplayEventType.ProjectileImpact,
+                                       eventIdIn,
+                                       timestampIn,
+                                       replayableIdIn);
+    }
+    public PlaySoundEvent(ref ReplayEventHeader headerIn)
+    {
+        Header = headerIn;
+    }
+    public void SerializeIntoBuffer(ref byte[] buffer, ref int offset)
+    {
+        Debug.Log("Writing PLAY SOUND event");
         Header.SerializeIntoBuffer(ref buffer, ref offset);
     }
 }

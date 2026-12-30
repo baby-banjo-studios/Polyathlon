@@ -51,8 +51,6 @@ public class Racer : MonoBehaviour, IRecordable
     public AudioClip waterSound;
     public AudioClip equipSound;
 
-    private RaceDataRecorder raceDataRecorder;
-
     public BackpackMount BackpackMount { get => backpackMount; }
     public Vector3 Forward { get => movement.Forward; }
     public Vector3 ItemDropPoint { get => movement.ItemDropPoint; }
@@ -79,38 +77,25 @@ public class Racer : MonoBehaviour, IRecordable
         //animOverride = GetComponent<AnimatorOverrideController>();
         audioSource = GetComponentInChildren<AudioSource>();
         backpackMount = GetComponentInChildren<BackpackMount>();
-
-        // TODO find a better way to assign this
-        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
-
     }
 
     protected virtual void OnEnable()
     {
-        // if (raceDataRecorder != null)
-        // {
-        //     RecordReplayId = raceDataRecorder.RegisterRecordable(this);
-        //     raceDataRecorder.RecordEventData(new CreateRacerEvent(0,
-        //                                                           Time.time,
-        //                                                           RecordReplayId,
-        //                                                           name,
-        //                                                           transform.position,
-        //                                                           transform.rotation));
-        // }
+        
     }
 
     protected virtual void OnDisable()
     {        
-        raceDataRecorder?.UnregisterRecordable(this);
+        RaceDataRecorder.UnregisterRecordable(this);
     }
 
     protected virtual void Start() 
     {
 
-        if (raceDataRecorder != null && RecordReplayId == 0)
+        if (RecordReplayId == 0)
         {
-            RecordReplayId = raceDataRecorder.RegisterRecordable(this);
-            raceDataRecorder.RecordEventData(new CreateRacerEvent(0,
+            RecordReplayId = RaceDataRecorder.RegisterRecordable(this);
+            RaceDataRecorder.RecordEventData(new CreateRacerEvent(0,
                                                                   Time.time,
                                                                   RecordReplayId,
                                                                   characterType,
@@ -234,7 +219,7 @@ public class Racer : MonoBehaviour, IRecordable
             anim.speed = movement.PermanentSpeedScale;
             anim.SetInteger("movement_mode", (int)movementMode % 6);
 
-            raceDataRecorder?.RecordEventData(new SetMovementModeEvent(0,
+            RaceDataRecorder.RecordEventData(new SetMovementModeEvent(0,
                                                                        Time.time,
                                                                        RecordReplayId,
                                                                        movementMode));
@@ -278,7 +263,7 @@ public class Racer : MonoBehaviour, IRecordable
             }
             StartCoroutine(RevivalEnabler());
 
-            raceDataRecorder?.RecordEventData(new DieEvent(0,
+            RaceDataRecorder.RecordEventData(new DieEvent(0,
                                                            Time.time,
                                                            RecordReplayId,
                                                            momentum,
@@ -349,7 +334,7 @@ public class Racer : MonoBehaviour, IRecordable
 
             dead = false;
 
-            raceDataRecorder?.RecordEventData(new ReviveEvent(0,
+            RaceDataRecorder.RecordEventData(new ReviveEvent(0,
                                                               Time.time,
                                                               RecordReplayId,
                                                               transform.position));
@@ -374,7 +359,7 @@ public class Racer : MonoBehaviour, IRecordable
         {
             ItemType itemType = item.ItemType;
             item.Use(this);
-            raceDataRecorder?.RecordEventData(new UseItemEvent(0,
+            RaceDataRecorder.RecordEventData(new UseItemEvent(0,
                                                                Time.time,
                                                                RecordReplayId,
                                                                itemType));
@@ -503,7 +488,7 @@ public class Racer : MonoBehaviour, IRecordable
 
     public void Jump()
     {
-        raceDataRecorder?.RecordEventData(new JumpEvent(0,
+        RaceDataRecorder.RecordEventData(new JumpEvent(0,
                                                         Time.time,
                                                         RecordReplayId));
     }

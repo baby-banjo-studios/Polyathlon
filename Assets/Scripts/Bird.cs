@@ -20,8 +20,17 @@ public class Bird : MonoBehaviour
     private Racer target;               // racer currently being targeted
     private Rigidbody rb;
     private AudioSource audioSource;
+    private IRecordable recordable;
 
     private const float maxDist = 50f;  // max distance before we give up on the racer
+
+    /// <summary>
+    /// Awake is called when the script instance is being loaded.
+    /// </summary>
+    private void Awake()
+    {
+        recordable = GetComponent<RecordableProp>();
+    }
 
     private void Start()
     {
@@ -133,6 +142,7 @@ public class Bird : MonoBehaviour
                 audioSource.clip = birdSounds[i];
                 audioSource.Play();
             }
+            RaceDataRecorder.RecordEventData(new PlaySoundEvent(0, Time.time, recordable.RecordReplayId));
         }
     }
 

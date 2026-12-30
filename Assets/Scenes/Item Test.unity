@@ -9605,6 +9605,54 @@ Transform:
   - {fileID: 1665614149}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &649841154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 649841156}
+  - component: {fileID: 649841155}
+  m_Layer: 0
+  m_Name: BirdSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &649841155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649841154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 690b80cb184acae4c9b2e61562d054b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiveScriptedSpawner
+  livePrefab: {fileID: 16205051730581637, guid: 84ffaba213a552649b02ebd89cf640d8,
+    type: 3}
+  scritpedPrefab: {fileID: 5559911580602176832, guid: 0c5e680c98395b941b09a2e5f7441d99,
+    type: 3}
+--- !u!4 &649841156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649841154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 525.07214, y: 41.44, z: 610.59357}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &660156198
 Mesh:
   m_ObjectHideFlags: 0
@@ -26898,7 +26946,11 @@ MonoBehaviour:
   - {fileID: 6137190057522927652, guid: 7672f2e4c9491c043a0061f6a3c69b7d, type: 3}
   - {fileID: 3806245567341524414, guid: eb720640f851f464fab2b7e29c180149, type: 3}
   - {fileID: 6739305674078413778, guid: d349fd65a379f6948a63d4f90f09bd25, type: 3}
-  - {fileID: 5021874460164645204, guid: 1b5663385cc63824c8623d35e4674188, type: 3}
+  - {fileID: 7692927199392405567, guid: 79234648b70818842ba5635481d4d1a4, type: 3}
+  - {fileID: 2020874769979491685, guid: 04eac6b664f24ff49bcb898086c05059, type: 3}
+  - {fileID: 5559911580602176832, guid: 0c5e680c98395b941b09a2e5f7441d99, type: 3}
+  - {fileID: 7222661873139799707, guid: a8619d60b727b734a9bb72706469db98, type: 3}
+  - {fileID: 179592966088951587, guid: 4d122b28ac78d2b4597433cc49fe2b72, type: 3}
   filename: recording_20261230135704616
 --- !u!4 &2112537860
 Transform:
@@ -27995,3 +28047,4 @@ SceneRoots:
   - {fileID: 1287453217}
   - {fileID: 386515760}
   - {fileID: 1415632979}
+  - {fileID: 649841156}

@@ -26,7 +26,6 @@ public class LaserCannon : MonoBehaviour
     [SerializeField] protected float laserInstantiationOffsetFactor = 2f;
 
     private Vector3 targetPos;
-    private RaceDataRecorder raceDataRecorder;
 
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -34,7 +33,6 @@ public class LaserCannon : MonoBehaviour
     private void Awake()
     {
         cannonAudio = GetComponent<AudioSource>();
-        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
     }
 
     public void SelectTarget(Transform manualTarget = null)
@@ -63,18 +61,15 @@ public class LaserCannon : MonoBehaviour
                             RaceManager.ActivateContingencyItems(true);
                         }
 
-                        if (raceDataRecorder != null)
+                        int recordId = 0;
+                        if (owner != null)
                         {
-                            int recordId = 0;
-                            if (owner != null)
-                            {
-                                recordId = owner.RecordReplayId;
-                            }
-                            raceDataRecorder.RecordEventData(new SetAimTargetEvent(0,
-                                                                                   Time.time,
-                                                                                   recordId,
-                                                                                   racer.RecordReplayId));
+                            recordId = owner.RecordReplayId;
                         }
+                        RaceDataRecorder.RecordEventData(new SetAimTargetEvent(0,
+                                                                                Time.time,
+                                                                                recordId,
+                                                                                racer.RecordReplayId));
                         break;
                     }
                 }

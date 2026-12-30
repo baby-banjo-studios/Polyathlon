@@ -5,7 +5,6 @@ public class RecordableProp : MonoBehaviour, IRecordable
     private Rigidbody rb;
     [SerializeField]
     private SpawnablePropType spawnablePropType;
-    private RaceDataRecorder raceDataRecorder;
     public int RecordReplayId { get; private set; }
 
 
@@ -13,15 +12,14 @@ public class RecordableProp : MonoBehaviour, IRecordable
     private void Awake()
     {        
         rb = GetComponent<Rigidbody>();
-        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
     }
 
     private void OnEnable()
     {
-        if (raceDataRecorder != null && RecordReplayId == 0)
+        if (RecordReplayId == 0)
         {
-            RecordReplayId = raceDataRecorder.RegisterRecordable(this);
-            raceDataRecorder.RecordEventData(new SpawnPropEvent(0,
+            RecordReplayId = RaceDataRecorder.RegisterRecordable(this);
+            RaceDataRecorder.RecordEventData(new SpawnPropEvent(0,
                                                                 Time.time,
                                                                 RecordReplayId,
                                                                 spawnablePropType,
@@ -33,13 +31,13 @@ public class RecordableProp : MonoBehaviour, IRecordable
 
     private void OnDisable()
     {        
-        if (raceDataRecorder != null && RecordReplayId != 0)
+        if (RecordReplayId != 0)
         {
             
-            raceDataRecorder.RecordEventData(new DeletePropEvent(0,
+            RaceDataRecorder.RecordEventData(new DeletePropEvent(0,
                                                                 Time.time,
                                                                 RecordReplayId));
-            raceDataRecorder.UnregisterRecordable(this);
+            RaceDataRecorder.UnregisterRecordable(this);
         }
     }
     

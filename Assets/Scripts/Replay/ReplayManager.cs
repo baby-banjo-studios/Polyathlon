@@ -17,11 +17,19 @@ public class ReplayManager : MonoBehaviour
     private byte[] readBuffer;
     private int readIndex;
 
+    private static ReplayManager instance;
+    public static bool IsReplay { get => instance != null; }
+
     //DEBUG ONLY
     public string filename;
     
     private void Awake()
     {
+        if (instance == null)
+        {
+            instance = this;
+        }
+
         readBuffer = new byte[65536];
         reader = null;
     }
@@ -44,6 +52,7 @@ public class ReplayManager : MonoBehaviour
     private void OnDestroy()
     {
         CloseFile();
+        instance = null;
     }
 
 //     protected virtual string GenerateFilename(DateTime dt)
@@ -135,14 +144,20 @@ public class ReplayManager : MonoBehaviour
         }
     }  
 
-    public void RegisterReplayable(IReplayable replayableToAdd)
+    public static void RegisterReplayable(IReplayable replayableToAdd)
     {
-        replayableLookup.Add(replayableToAdd.RecordReplayId, replayableToAdd);
+        if (instance != null)
+        {
+            instance.replayableLookup.Add(replayableToAdd.RecordReplayId, replayableToAdd);
+        }
     }
 
-    public void UnregisterReplayable(IReplayable replayableToDelete)
+    public static void UnregisterReplayable(IReplayable replayableToDelete)
     {
-        replayableLookup.Remove(replayableToDelete.RecordReplayId);
+        if (instance != null)
+        {
+            instance.replayableLookup.Remove(replayableToDelete.RecordReplayId);
+        }
     }
 
     private IReplayEvent ReadReplayEventFromBuffer(ref byte[] buffer, ref int offset)
@@ -202,25 +217,32 @@ public class ReplayManager : MonoBehaviour
                 {
                     return new ProjectileImpactEvent(ref header); 
                 }
+            case ReplayEventType.PlaySound:
+                {
+                    return new PlaySoundEvent(ref header); 
+                }
         }
         return null;
     }
 
-    public ItemRegistry GetItemRegistryByType(ItemType itemType)
+    public static ItemRegistry GetItemRegistryByType(ItemType itemType)
     {
-        foreach (ItemRegistry reg in itemLookup.GetAllItems())
+        if (instance != null)
         {
-            if (reg.itemPrefab.ItemType == itemType)
+            foreach (ItemRegistry reg in instance.itemLookup.GetAllItems())
             {
-                return reg;
+                if (reg.itemPrefab.ItemType == itemType)
+                {
+                    return reg;
+                }
             }
         }
         return null;
     }
 
-    public IReplayable GetReplayableById(int replayId)
+    public static IReplayable GetReplayableById(int replayId)
     {
-        if (replayableLookup.TryGetValue(replayId, out IReplayable replayable))
+        if (instance != null && instance.replayableLookup.TryGetValue(replayId, out IReplayable replayable))
         {
             return replayable;
         }

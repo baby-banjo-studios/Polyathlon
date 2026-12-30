@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RaceDataRecorder : MonoBehaviour
 {
@@ -17,9 +18,16 @@ public class RaceDataRecorder : MonoBehaviour
     private Int32 frameCount;
 
     private Int32 nextReplayId = 1;
+
+    private static RaceDataRecorder instance;
     
     private void Awake()
     {
+        if (instance == null)
+        {
+            instance = this;
+        }
+
         frameCount = 0;
         frameDataBuffer = new byte[65536];
         eventDataBuffer = new byte[65536];
@@ -38,6 +46,7 @@ public class RaceDataRecorder : MonoBehaviour
     private void OnDestroy()
     {
         CloseFile();
+        instance = null;
     }
 
     protected virtual string GenerateFilename(DateTime dt)
@@ -102,19 +111,29 @@ public class RaceDataRecorder : MonoBehaviour
         }
     }  
 
-    public int RegisterRecordable(IRecordable recordableToAdd)
+    public static int RegisterRecordable(IRecordable recordableToAdd)
     {
-        recordables.Add(recordableToAdd);
-        return nextReplayId++;
+        if (instance != null)
+        {
+            instance.recordables.Add(recordableToAdd);
+            return instance.nextReplayId++;
+        }
+        return 0;
     }
 
-    public void UnregisterRecordable(IRecordable recordableToDelete)
+    public static void UnregisterRecordable(IRecordable recordableToDelete)
     {
-        recordables.Remove(recordableToDelete);
+        if (instance != null)
+        {
+            instance.recordables.Remove(recordableToDelete);
+        }
     }
 
-    public void RecordEventData(IReplayEvent replayEvent)
+    public static void RecordEventData(IReplayEvent replayEvent)
     {
-        replayEvent.SerializeIntoBuffer(ref eventDataBuffer, ref eventBufferIndex);
+        if (instance != null)
+        {
+           replayEvent.SerializeIntoBuffer(ref instance.eventDataBuffer, ref instance.eventBufferIndex);
+        }
     }
 }

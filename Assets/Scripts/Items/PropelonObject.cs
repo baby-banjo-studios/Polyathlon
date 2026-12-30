@@ -20,13 +20,11 @@ public class PropelonObject : MelonObject
     protected bool active = true;
     [SerializeField]
     protected float windDownTime = 5f;
-    protected RaceDataRecorder raceDataRecorder;
     protected RecordableProp recordableProp;
 
     protected override void Awake()
     {
         base.Awake();
-        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
         recordableProp = GetComponent<RecordableProp>();
     }
 
@@ -63,7 +61,7 @@ public class PropelonObject : MelonObject
             active = false;
             rb.useGravity = true;
             propeller.WindDown();
-            raceDataRecorder?.RecordEventData(new ProjectileImpactEvent(0, Time.time, recordableProp.RecordReplayId));
+            RaceDataRecorder.RecordEventData(new ProjectileImpactEvent(0, Time.time, recordableProp.RecordReplayId));
         }
     }
 

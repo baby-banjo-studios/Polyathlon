@@ -52,6 +52,7 @@ public class RaceManager : MonoBehaviour
     public GameObject dummyUI;
 
     private GameObject contingencyItems;
+    private LiveScriptedSpawner[] spawners;
 
     public static float ElapsedTime { get => instance.elapsedTime; }
     public static bool IsRaceActive { get => instance.isRaceActive; }
@@ -100,6 +101,8 @@ public class RaceManager : MonoBehaviour
             Debug.Log("RaceSettings not found, instantiating a race settings for testing!");
             raceSettings = Instantiate(defaultSettings).GetComponent<RaceSettings>();
         }
+
+        spawners = FindObjectsByType<LiveScriptedSpawner>(FindObjectsSortMode.None);
     }
 
     private void SpawnPlayers()
@@ -296,6 +299,12 @@ public class RaceManager : MonoBehaviour
         // for example, jetpacks
         contingencyItems = GameObject.FindWithTag("ContingencyItems");
         ActivateContingencyItems(false);
+
+        // spawn in fixed spawns
+        foreach (LiveScriptedSpawner spawner in spawners)
+        {
+            spawner.Spawn(!ReplayManager.IsReplay);
+        }
     }
 
     private void Update()

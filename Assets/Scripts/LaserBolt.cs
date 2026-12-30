@@ -11,7 +11,6 @@ public class LaserBolt : MonoBehaviour
     private AudioSource audioSource;
     private Transform laserChild;
     private Racer owner;
-    private RaceDataRecorder raceDataRecorder;
     private RecordableProp recordableProp;
 
     public void Initialize(float speed, Racer owner = null)
@@ -22,7 +21,6 @@ public class LaserBolt : MonoBehaviour
 
     private void Awake()
     {
-        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
         recordableProp = GetComponent<RecordableProp>();
     }
 
@@ -52,7 +50,7 @@ public class LaserBolt : MonoBehaviour
         }
         if ((owner == null || owner != racer) && !other.isTrigger)
         {
-            raceDataRecorder?.RecordEventData(new ProjectileImpactEvent(0, Time.time, recordableProp.RecordReplayId));
+            RaceDataRecorder.RecordEventData(new ProjectileImpactEvent(0, Time.time, recordableProp.RecordReplayId));
             Destroy(laserChild.gameObject);
             rb.linearVelocity = Vector3.zero;
             StartCoroutine(DestroyAfterPlayingSound());

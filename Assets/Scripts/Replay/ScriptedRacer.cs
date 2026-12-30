@@ -5,29 +5,22 @@ using UnityEngine.Rendering.UI;
 
 public class ScriptedRacer : Racer, IReplayable
 {
-    private ReplayManager replayManager;
     private LaserCannon backSentryCannon;
 
     protected override void Awake()
     {        
         base.Awake();
         backSentryCannon = GetComponentInChildren<LaserCannon>(true);
-
-        replayManager = FindAnyObjectByType<ReplayManager>();
     }
 
     protected override void OnEnable()
     {
-        // RecordReplayId = 1;
-
-        // replayManager?.RegisterReplayable(this);
-        // Debug.Log($"Registering racer {name} as replayable {RecordReplayId}");
         RaceManager.instance.RegisterNewRacer(this);
     }
 
     protected override void OnDisable()
     {        
-        replayManager?.UnregisterReplayable(this);
+        ReplayManager.UnregisterReplayable(this);
     }
 
     protected override void Start() 
@@ -113,7 +106,7 @@ public class ScriptedRacer : Racer, IReplayable
                     Debug.Log("Loading USE ITEM event");
                     if (replayEvent is UseItemEvent uie)
                     {
-                        ItemRegistry reg = replayManager.GetItemRegistryByType(uie.item);
+                        ItemRegistry reg = ReplayManager.GetItemRegistryByType(uie.item);
                         if (reg != null && reg.itemPrefab != null)
                         {
                             item = reg.itemPrefab;
@@ -127,7 +120,7 @@ public class ScriptedRacer : Racer, IReplayable
                     Debug.Log("Loading SET AIM TARGET event");
                     if (replayEvent is SetAimTargetEvent sate)
                     {
-                        IReplayable targetReplayable = replayManager.GetReplayableById(sate.targetReplayableId);
+                        IReplayable targetReplayable = ReplayManager.GetReplayableById(sate.targetReplayableId);
                         if (targetReplayable != null && targetReplayable is MonoBehaviour mb)
                         {
                             Transform target;

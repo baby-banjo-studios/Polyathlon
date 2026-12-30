@@ -241,6 +241,12 @@ public class RaceManager : MonoBehaviour
         racers.Add(racer);
     }
 
+    public void RegisterNewRacer(Racer newRacer)
+    {
+        racers.Add(newRacer);
+        ReassignRacerIDs();
+    }
+
     private void ReassignRacerIDs()
     {
         int nextRacerID = 0;

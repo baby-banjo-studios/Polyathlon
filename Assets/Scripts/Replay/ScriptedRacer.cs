@@ -22,6 +22,7 @@ public class ScriptedRacer : Racer, IReplayable
 
         // replayManager?.RegisterReplayable(this);
         // Debug.Log($"Registering racer {name} as replayable {RecordReplayId}");
+        RaceManager.instance.RegisterNewRacer(this);
     }
 
     protected override void OnDisable()
@@ -179,6 +180,7 @@ public class ScriptedRacer : Racer, IReplayable
                 case ItemType.StopSign:
                     {
                         // not ok to spawn normally
+                        item.Use(this);
                     }
                     break;
                 case ItemType.JumpSplosion:

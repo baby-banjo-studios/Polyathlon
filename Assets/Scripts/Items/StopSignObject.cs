@@ -114,8 +114,11 @@ public class StopSignObject : MonoBehaviour
             audioSource.clip = hitSounds[Random.Range(0, hitSounds.Length)];
             audioSource.Play();
 
-            racer.Die(false, transform.forward * -killForce);
-            //Destroy(this.gameObject, 2f);
+            if (!(racer is ScriptedRacer))
+            {
+                racer.Die(false, transform.forward * -killForce);
+                //Destroy(this.gameObject, 2f);
+            }
             StartCoroutine(ChangeTextCoroutine());
         }
     }

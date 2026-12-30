@@ -107,7 +107,7 @@ public class RaceManager : MonoBehaviour
 
     private void SpawnPlayers()
     {
-        if (!dontAddRacers)
+        if (!dontAddRacers && !ReplayManager.IsReplay)
         {
             // race starter code
             testRun = raceSettings.testSettings;

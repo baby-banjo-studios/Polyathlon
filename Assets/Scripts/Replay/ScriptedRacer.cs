@@ -120,22 +120,29 @@ public class ScriptedRacer : Racer, IReplayable
                     Debug.Log("Loading SET AIM TARGET event");
                     if (replayEvent is SetAimTargetEvent sate)
                     {
-                        IReplayable targetReplayable = ReplayManager.GetReplayableById(sate.targetReplayableId);
-                        if (targetReplayable != null && targetReplayable is MonoBehaviour mb)
+                        if (sate.targetReplayableId == 0)
                         {
-                            Transform target;
-                            if (mb is Racer racer)
+                            backpackMount.Unequip(BackpackOptions.BackSentry);
+                        }
+                        else
+                        {
+                            IReplayable targetReplayable = ReplayManager.GetReplayableById(sate.targetReplayableId);
+                            if (targetReplayable != null && targetReplayable is MonoBehaviour mb)
                             {
-                                target = racer.hips;
-                            }
-                            else
-                            {
-                                target = mb.transform;
-                            }
-                            if (backSentryCannon)
-                            {
-                                backSentryCannon.SelectTarget(target);
-                                backSentryCannon.StartCoroutine(backSentryCannon.AimCoroutine(true));
+                                Transform target;
+                                if (mb is Racer racer)
+                                {
+                                    target = racer.hips;
+                                }
+                                else
+                                {
+                                    target = mb.transform;
+                                }
+                                if (backSentryCannon)
+                                {
+                                    backSentryCannon.SelectTarget(target);
+                                    backSentryCannon.StartCoroutine(backSentryCannon.AimCoroutine(true));
+                                }
                             }
                         }
                     }

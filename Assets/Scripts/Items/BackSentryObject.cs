@@ -47,5 +47,15 @@ public class BackSentryObject : MonoBehaviour
         yield return new WaitForSeconds(waitTimeWhenFinished);
 
         ownerBackpackMount.Unequip(BackpackOptions.BackSentry);
+
+        int recordId = 0;
+        if (cannon.owner != null)
+        {
+            recordId = cannon.owner.RecordReplayId;
+        }
+        RaceDataRecorder.RecordEventData(new SetAimTargetEvent(0,
+                                                                Time.time,
+                                                                recordId,
+                                                                0));
     }
 }

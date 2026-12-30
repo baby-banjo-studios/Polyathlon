@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: Bestudo
   m_EditorClassIdentifier: 
+  characterType: 6
   displayName: Bestudo
   subtitle: Terps only move forward
-  info: 
   icon: {fileID: 21300000, guid: 1a5db26b9048be24fb0d7d4e2ff64f3b, type: 3}
+  screenshots: []
   playerObj: {fileID: 8700231470750234643, guid: 2e09762c92b49c041be6d5c933ae47bb,
     type: 3}
   npcObj: {fileID: 2437832679362728954, guid: 2a021a5db52783d46a8cd41ded7f8cc7, type: 3}
+  scriptedObj: {fileID: 7852762178391074426, guid: 81ef0f2c323e7c2479370cb15752d6cc,
+    type: 3}
   previewObj: {fileID: 7391006145443133968, guid: b4ec85ebe552cce43b9f60ba08bb9986,
     type: 3}

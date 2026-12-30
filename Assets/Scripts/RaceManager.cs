@@ -157,7 +157,7 @@ public class RaceManager : MonoBehaviour
             PlayerController firstPlayer = FindFirstObjectByType<PlayerController>();
             if (firstPlayer != null)
             {
-                InitializePlayer(firstPlayer, "Test Player", 0);
+                InitializePlayer(firstPlayer, "Test Player", 0, firstPlayer.characterType);
             }
             foreach (NPC npc in FindObjectsByType<NPC>(FindObjectsSortMode.None))
             {
@@ -207,14 +207,15 @@ public class RaceManager : MonoBehaviour
             playerController.transform.rotation = origin.rotation; 
         }
 
-        InitializePlayer(playerController, playerChoice.character.displayName, playerIndex);
+        InitializePlayer(playerController, playerChoice.character.displayName, playerIndex, playerChoice.character.characterType);
         return playerController;
     }
 
-    private void InitializePlayer(PlayerController playerController, string displayName, int playerIndex)
+    private void InitializePlayer(PlayerController playerController, string displayName, int playerIndex, CharacterType characterType)
     {
         playerController.name = displayName + " (P" + (playerIndex + 1) + ")";
         playerController.SetPlayerNumber(playerIndex);
+        playerController.characterType = characterType;
 
         // remove excess audio listeners
         if (playerIndex > 0)
@@ -235,6 +236,7 @@ public class RaceManager : MonoBehaviour
             racer.movementMode = Movement.Mode.GetOffTheBoat;
         }
         racer.name = characterRegistry.displayName;
+        racer.characterType = characterRegistry.characterType;
         
         racers.Add(racer);
     }

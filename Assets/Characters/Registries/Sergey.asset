@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: Sergey
   m_EditorClassIdentifier: 
+  characterType: 3
   displayName: Sergey
   subtitle: For the motherland
-  info: 
   icon: {fileID: 21300000, guid: c5127568dfb444a48a166d799769c249, type: 3}
   screenshots: []
   playerObj: {fileID: 5852190505948574833, guid: 5ad1155076e2f4b4d8ef32585406c61e,
     type: 3}
   npcObj: {fileID: 2924215684825944611, guid: a869ce0419b79874b887cbbb1356d1c4, type: 3}
+  scriptedObj: {fileID: 3018299154863126853, guid: 49f7962ee32e8c94f8087de563a8fbb9,
+    type: 3}
   previewObj: {fileID: 6877081354341892973, guid: 30bf4819dee88a0419769314b01e528d,
     type: 3}

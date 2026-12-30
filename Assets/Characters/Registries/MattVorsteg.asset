@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: MattVorsteg
   m_EditorClassIdentifier: 
+  characterType: 7
   displayName: Matt Vorsteg
   subtitle: I'm just tryna be walking
-  info: 
   icon: {fileID: 21300000, guid: 3aaa0943573fa6340a508a33ca08c9a1, type: 3}
+  screenshots: []
   playerObj: {fileID: 9085217468663798315, guid: 241be2267d944a1428c7d5305f922e54,
     type: 3}
   npcObj: {fileID: 4524270445079756187, guid: e20ba774782904c49a00e42552c78255, type: 3}
+  scriptedObj: {fileID: 1334553225487378571, guid: a448b6594dc8efe40aedab62b99faca7,
+    type: 3}
   previewObj: {fileID: 7980382004344233561, guid: a857bf3443ddd56448a06017a9a23dcf,
     type: 3}

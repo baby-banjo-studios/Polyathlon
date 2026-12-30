@@ -21,6 +21,7 @@ public class ScriptedProp : MonoBehaviour, IReplayable
 
     protected virtual void OnDisable()
     {        
+        
         replayManager?.UnregisterReplayable(this);
     }
 

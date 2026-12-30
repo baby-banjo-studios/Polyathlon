@@ -33,12 +33,19 @@ public class RecordableProp : MonoBehaviour, IRecordable
 
     private void OnDisable()
     {        
-        raceDataRecorder?.UnregisterRecordable(this);
+        if (raceDataRecorder != null && RecordReplayId != 0)
+        {
+            
+            raceDataRecorder.RecordEventData(new DeletePropEvent(0,
+                                                                Time.time,
+                                                                RecordReplayId));
+            raceDataRecorder.UnregisterRecordable(this);
+        }
     }
     
     public void RecordFrameData(ref byte[] buffer, ref int offset)
     {
-        Debug.Log("Recording prop frame data");
+        //Debug.Log("Recording prop frame data");
         SerializationUtility.WriteInt32(RecordReplayId, ref buffer, ref offset);
         SerializationUtility.WriteVector3(transform.position, ref buffer, ref offset);
         SerializationUtility.WriteQuaternion(transform.rotation, ref buffer, ref offset);

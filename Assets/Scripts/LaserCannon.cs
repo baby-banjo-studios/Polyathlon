@@ -26,6 +26,7 @@ public class LaserCannon : MonoBehaviour
     [SerializeField] protected float laserInstantiationOffsetFactor = 2f;
 
     private Vector3 targetPos;
+    private RaceDataRecorder raceDataRecorder;
 
     /// <summary>
     /// Awake is called when the script instance is being loaded.
@@ -33,35 +34,57 @@ public class LaserCannon : MonoBehaviour
     private void Awake()
     {
         cannonAudio = GetComponent<AudioSource>();
+        raceDataRecorder = FindAnyObjectByType<RaceDataRecorder>();
     }
 
-    public void SelectTarget()
+    public void SelectTarget(Transform manualTarget = null)
     {
+        // if target specified, skip selection logic
+        if (manualTarget != null)
+        {
+            target = manualTarget;
+        }
         // determine who to aim at
         // it'll be the closest racer who is also jetpacking
-        target = null;
-        
-        IEnumerable<Racer> racers = RaceManager.GetRacersSortedByDistance(cannon.position); 
-        foreach (Racer racer in racers)
+        else
         {
-            if (!racer.IsDead() && racer != owner)
+            target = null;
+        
+            IEnumerable<Racer> racers = RaceManager.GetRacersSortedByDistance(cannon.position); 
+            foreach (Racer racer in racers)
             {
-                if (ValidateTarget(racer))
+                if (!racer.IsDead() && racer != owner)
                 {
-                    target = racer.GetHips();
-                    
-                    if (racer.movementMode == Movement.Mode.Jetpacking || racer.movementMode == Movement.Mode.Gliding)
+                    if (ValidateTarget(racer))
                     {
-                        RaceManager.ActivateContingencyItems(true);
-                    }
-                    if (owner != null)
-                    {
-                        owner.SetTarget(target);
-                    }
-                    break;
+                        target = racer.GetHips();
+                        if (racer.movementMode == Movement.Mode.Jetpacking || racer.movementMode == Movement.Mode.Gliding)
+                        {
+                            RaceManager.ActivateContingencyItems(true);
+                        }
 
+                        if (raceDataRecorder != null)
+                        {
+                            int recordId = 0;
+                            if (owner != null)
+                            {
+                                recordId = owner.RecordReplayId;
+                            }
+                            raceDataRecorder.RecordEventData(new SetAimTargetEvent(0,
+                                                                                   Time.time,
+                                                                                   recordId,
+                                                                                   racer.RecordReplayId));
+                        }
+                        break;
+                    }
                 }
             }
+        }
+
+        // enable graphic overlay if able
+        if (owner != null)
+        {
+            owner.SetTarget(target);
         }
     }
 
@@ -109,28 +132,10 @@ public class LaserCannon : MonoBehaviour
                 Quaternion directionToTarget = cannon.rotation;
                 while (currentAimTime < aimTime)
                 {
-                    // Estimate the target's future position by the time the laser reaches them based on their velocity and the laser's speed
-                    Vector3 targetPosition = target.transform.position + target.GetComponent<Rigidbody>().linearVelocity * Vector3.Distance(target.transform.position, cannon.position) / laserSpeed;
-                    // Calculate where to aim
-                    directionToTarget = Quaternion.LookRotation(targetPosition - cannon.position);
-                    Quaternion cannonDirection;
-                    if (slerp)
-                    {
-                        cannonDirection = Quaternion.Slerp(cannon.rotation, Quaternion.LookRotation(targetPosition - cannon.position), Time.deltaTime * aimSpeed);
-                    }
-                    else
-                    {
-                        cannonDirection = Quaternion.LookRotation(targetPosition - cannon.position);
-                    }
-                    // Clamp the rotation so that the barrel doesn't clip through the platform
-                    if (cannonDirection.eulerAngles.x < 240 || cannonDirection.eulerAngles.x > 325)
-                    {
-                        cannon.rotation = cannonDirection;
-                    }
+                    targetPos = Aim(ref directionToTarget, slerp);
                     currentAimTime += Time.deltaTime;
 
                     Debug.DrawRay(2 * cannon.forward + cannon.position, cannon.forward * 50f, Color.red);
-                    targetPos = targetPosition;
                     yield return null;
                 }
                 // Fire the cannon
@@ -144,6 +149,40 @@ public class LaserCannon : MonoBehaviour
         {
             owner.SetTarget(null);
         }
+    }
+
+    public IEnumerator AimCoroutine(bool slerp)
+    {
+        yield return null;
+        Quaternion directionToTarget = Quaternion.identity;   // unused
+        while (true)
+        {
+            Aim(ref directionToTarget, slerp);
+            yield return null;
+        }
+    }
+
+    private Vector3 Aim(ref Quaternion directionToTarget, bool slerp = true)
+    {
+        // Estimate the target's future position by the time the laser reaches them based on their velocity and the laser's speed
+        Vector3 targetPosition = target.transform.position + target.GetComponent<Rigidbody>().linearVelocity * Vector3.Distance(target.transform.position, cannon.position) / laserSpeed;
+        // Calculate where to aim
+        directionToTarget = Quaternion.LookRotation(targetPosition - cannon.position);
+        Quaternion cannonDirection;
+        if (slerp)
+        {
+            cannonDirection = Quaternion.Slerp(cannon.rotation, Quaternion.LookRotation(targetPosition - cannon.position), Time.deltaTime * aimSpeed);
+        }
+        else
+        {
+            cannonDirection = Quaternion.LookRotation(targetPosition - cannon.position);
+        }
+        // Clamp the rotation so that the barrel doesn't clip through the platform
+        if (cannonDirection.eulerAngles.x < 240 || cannonDirection.eulerAngles.x > 325)
+        {
+            cannon.rotation = cannonDirection;
+        }
+        return targetPosition;
     }
 
     void OnDrawGizmos()

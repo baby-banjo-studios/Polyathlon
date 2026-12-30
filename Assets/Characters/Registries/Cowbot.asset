@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: Cowbot
   m_EditorClassIdentifier: 
+  characterType: 4
   displayName: Cowbot
   subtitle: Robots need milk too
-  info: 
   icon: {fileID: 21300000, guid: 4d0a223a08a16984885aae404d313699, type: 3}
+  screenshots: []
   playerObj: {fileID: 5239885759907529284, guid: 07ee9d5c6f621d44d80f8473c914d7c9,
     type: 3}
   npcObj: {fileID: 5585353142469060200, guid: e5dcf7ec6e127114298632410ed9a5bc, type: 3}
+  scriptedObj: {fileID: 5925256175744612189, guid: b9fdc4e9a3846524ebb58a873fd8f28b,
+    type: 3}
   previewObj: {fileID: 1955606547528251518, guid: f0bbc810402d7f741be50948da9a45a1,
     type: 3}

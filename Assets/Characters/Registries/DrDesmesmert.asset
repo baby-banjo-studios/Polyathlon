@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: DrDesmesmert
   m_EditorClassIdentifier: 
+  characterType: 9
   displayName: Dr. Desmesmert
   subtitle: From down undah
   icon: {fileID: 21300000, guid: b749570b033c57f4bab06994c8e946d4, type: 3}
@@ -21,5 +22,7 @@ MonoBehaviour:
   playerObj: {fileID: 3671070984082133612, guid: 6e8efc6cf6460e54e9d9c6e315557336,
     type: 3}
   npcObj: {fileID: 366549194424597015, guid: 37918d907d77470418ae42c5bd0e7752, type: 3}
+  scriptedObj: {fileID: 6506845907741905644, guid: 252e575f381edc94f9846878c8ec427f,
+    type: 3}
   previewObj: {fileID: 6208265770907095726, guid: c09ecc6dde7f64147ab535ff494cdf46,
     type: 3}

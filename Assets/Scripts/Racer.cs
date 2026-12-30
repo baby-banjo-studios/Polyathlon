@@ -8,6 +8,7 @@ public class Racer : MonoBehaviour, IRecordable
 {
     public new string name;
     public int racerID;
+    public CharacterType characterType;
 
     public Movement.Mode movementMode;
     public Movement.Mode prevMovementMode; // sometimes its helpful to know what we had previously
@@ -112,7 +113,7 @@ public class Racer : MonoBehaviour, IRecordable
             raceDataRecorder.RecordEventData(new CreateRacerEvent(0,
                                                                   Time.time,
                                                                   RecordReplayId,
-                                                                  gameObject.name,
+                                                                  characterType,
                                                                   transform.position,
                                                                   transform.rotation));
         }

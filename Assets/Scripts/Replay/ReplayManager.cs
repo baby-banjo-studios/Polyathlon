@@ -101,6 +101,10 @@ public class ReplayManager : MonoBehaviour
                     {
                         SpawnReplayable((SpawnPropEvent)replayEvent);
                     }
+                    else if (replayEvent.Header.eventType == ReplayEventType.DeleteProp)
+                    {
+                        DeleteProp((DeletePropEvent)replayEvent);
+                    }
                     else if (replayEvent.Header.eventType == ReplayEventType.CreateRacer)
                     {
                         SpawnRacer((CreateRacerEvent)replayEvent);
@@ -149,7 +153,7 @@ public class ReplayManager : MonoBehaviour
             case ReplayEventType.CreateRacer:
                 {
                     return new CreateRacerEvent(ref header,
-                                                SerializationUtility.ReadString(ref buffer, ref offset),
+                                                (CharacterType)SerializationUtility.ReadInt32(ref buffer, ref offset),
                                                 SerializationUtility.ReadVector3(ref buffer, ref offset),
                                                 SerializationUtility.ReadQuaternion(ref buffer, ref offset));
                 }
@@ -189,6 +193,11 @@ public class ReplayManager : MonoBehaviour
                 {
                     return new DeletePropEvent(ref header); 
                 }
+            case ReplayEventType.SetAimTarget:
+                {
+                    return new SetAimTargetEvent(ref header,
+                                                 SerializationUtility.ReadInt32(ref buffer, ref offset)); 
+                }
             case ReplayEventType.ProjectileImpact:
                 {
                     return new ProjectileImpactEvent(ref header); 
@@ -209,12 +218,20 @@ public class ReplayManager : MonoBehaviour
         return null;
     }
 
+    public IReplayable GetReplayableById(int replayId)
+    {
+        if (replayableLookup.TryGetValue(replayId, out IReplayable replayable))
+        {
+            return replayable;
+        }
+        return null;
+    }
+
     private void SpawnRacer(CreateRacerEvent createRacerEvent)
     {
-        string actualName = createRacerEvent.characterName;
         foreach (CharacterRegistry reg in characterList.GetCharacters())
         {
-            if (actualName.StartsWith(reg.displayName))
+            if (reg.characterType == createRacerEvent.characterType)
             {
                 GameObject spawnedCharObj = Instantiate(reg.scriptedObj);
                 if (spawnedCharObj.TryGetComponent(out ScriptedRacer scriptedRacer))
@@ -239,6 +256,19 @@ public class ReplayManager : MonoBehaviour
                 scriptedProp.RecordReplayId = spawnPropEvent.Header.replayableId;
                 RegisterReplayable(scriptedProp);
                 Debug.Log($"Registering prop {spawnedPropObj.name} as replayable {scriptedProp.RecordReplayId}");
+            }
+        }
+    }
+
+    private void DeleteProp(DeletePropEvent deletePropEvent)
+    {
+        Debug.Log("Loading DELETE PROP event");
+        if (replayableLookup.TryGetValue(deletePropEvent.Header.replayableId, out IReplayable replayable))
+        {
+            if (replayable is MonoBehaviour mb)
+            {
+                Destroy(mb.gameObject);
+                Debug.Log($"Deleting replayable {deletePropEvent.Header.replayableId}");
             }
         }
     }

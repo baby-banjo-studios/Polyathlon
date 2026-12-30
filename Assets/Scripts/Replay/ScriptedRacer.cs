@@ -6,11 +6,12 @@ using UnityEngine.Rendering.UI;
 public class ScriptedRacer : Racer, IReplayable
 {
     private ReplayManager replayManager;
-
+    private LaserCannon backSentryCannon;
 
     protected override void Awake()
     {        
         base.Awake();
+        backSentryCannon = GetComponentInChildren<LaserCannon>(true);
 
         replayManager = FindAnyObjectByType<ReplayManager>();
     }
@@ -120,6 +121,32 @@ public class ScriptedRacer : Racer, IReplayable
                     }
                 }
                 break;
+            case ReplayEventType.SetAimTarget:
+                {
+                    Debug.Log("Loading SET AIM TARGET event");
+                    if (replayEvent is SetAimTargetEvent sate)
+                    {
+                        IReplayable targetReplayable = replayManager.GetReplayableById(sate.targetReplayableId);
+                        if (targetReplayable != null && targetReplayable is MonoBehaviour mb)
+                        {
+                            Transform target;
+                            if (mb is Racer racer)
+                            {
+                                target = racer.hips;
+                            }
+                            else
+                            {
+                                target = mb.transform;
+                            }
+                            if (backSentryCannon)
+                            {
+                                backSentryCannon.SelectTarget(target);
+                                backSentryCannon.StartCoroutine(backSentryCannon.AimCoroutine(true));
+                            }
+                        }
+                    }
+                }
+                break;
         }
     }
 
@@ -157,16 +184,16 @@ public class ScriptedRacer : Racer, IReplayable
                 case ItemType.JumpSplosion:
                     {
                         // just play the animation but do not actually propel anything
-                        if (item is JumpSplosionItem jsi)
-                        {
-                            jsi.explosionRange = 0f;
-                            jsi.Use(this);
-                        }
+                        // also need to instantiate it so that the shared JS asset is not modified
+                        JumpSplosionItem jsi = Instantiate(item.gameObject).GetComponent<JumpSplosionItem>();
+                        jsi.explosionRange = 0f;
+                        jsi.Use(this);
                     }
                     break;
                 case ItemType.BackSentry:
                     {
-                        // do nothing, scripted Back Sentry will be spawned
+                        // equip the back sentry item and it will be 
+                        backpackMount.Equip(BackpackOptions.BackSentry);
                     }
                     break;
                 default:

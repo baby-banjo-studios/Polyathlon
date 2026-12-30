@@ -143,8 +143,32 @@ PrefabInstance:
       propertyPath: m_Range
       value: 0.3
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9210454807664287599, guid: b69a797d9ef2069498f75293a8e13a4f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6639927415436989509, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3530883834098581802}
   m_SourcePrefab: {fileID: 100100000, guid: b69a797d9ef2069498f75293a8e13a4f, type: 3}
+--- !u!1 &8823573969902227356 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6639927415436989509, guid: b69a797d9ef2069498f75293a8e13a4f,
+    type: 3}
+  m_PrefabInstance: {fileID: 2762504321644370905}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3530883834098581802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8823573969902227356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422da3332bdf9cc46a360059c9e62fa8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RecordableProp
+  spawnablePropType: 4

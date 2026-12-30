@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &117955607751309207
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6639927415436989509, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_Name
+      value: Laser Bolt Scripted
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6639927415436989512, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 9210454807664287599, guid: b69a797d9ef2069498f75293a8e13a4f, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6639927415436989509, guid: b69a797d9ef2069498f75293a8e13a4f,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8477147252293731647}
+  m_SourcePrefab: {fileID: 100100000, guid: b69a797d9ef2069498f75293a8e13a4f, type: 3}
+--- !u!1 &6739305674078413778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6639927415436989509, guid: b69a797d9ef2069498f75293a8e13a4f,
+    type: 3}
+  m_PrefabInstance: {fileID: 117955607751309207}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8477147252293731647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6739305674078413778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ec7c83b8654aa54b9f0354bad54f21a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScriptedLaser

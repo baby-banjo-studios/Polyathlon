@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a40e3f4f0116f4abe46a2d1213d432, type: 3}
   m_Name: BuckBowman
   m_EditorClassIdentifier: 
+  characterType: 1
   displayName: Buck Bowman
   subtitle: Unrelated to Bo
-  info: 
   icon: {fileID: 21300000, guid: 3aeb1e8924418a547a348004fcbb9146, type: 3}
+  screenshots: []
   playerObj: {fileID: 4202899985560269551, guid: 4d72b7641fcbb7045b05af77e88bbb49,
     type: 3}
   npcObj: {fileID: 7325667905137948090, guid: 0f84ebb253167264b8247e76f359329a, type: 3}
+  scriptedObj: {fileID: 5067453320902720815, guid: 3b22f95a9eaf0e341a0c676b740cb3dd,
+    type: 3}
   previewObj: {fileID: 6907639614740660239, guid: a80bca964294b924c81b9f88fbf209e9,
     type: 3}

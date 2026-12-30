@@ -11,7 +11,8 @@ public enum ReplayEventType
     UseItem,
     SpawnProp,
     DeleteProp,
-    ProjectileImpact
+    SetAimTarget,
+    ProjectileImpact,
 }
 
 public interface IReplayEvent
@@ -59,13 +60,13 @@ public struct CreateRacerEvent : IReplayEvent
 {
     public ReplayEventHeader Header { get; private set; }
 
-    public string characterName;
+    public CharacterType characterType;
     public Vector3 position;
     public Quaternion rotation;
     public CreateRacerEvent(int eventIdIn,
                             float timestampIn,
                             int replayableIdIn,
-                            string characterNameIn,
+                            CharacterType characterTypeIn,
                             Vector3 positionIn,
                             Quaternion rotationIn)
     {
@@ -73,17 +74,17 @@ public struct CreateRacerEvent : IReplayEvent
                                        eventIdIn,
                                        timestampIn,
                                        replayableIdIn);
-        characterName = characterNameIn;
+        characterType = characterTypeIn;
         position = positionIn;
         rotation = rotationIn;
     }
     public CreateRacerEvent(ref ReplayEventHeader headerIn,
-                            string characterNameIn,
+                            CharacterType characterTypeIn,
                             Vector3 positionIn,
                             Quaternion rotationIn)
     {
         Header = headerIn;
-        characterName = characterNameIn;
+        characterType = characterTypeIn;
         position = positionIn;
         rotation = rotationIn;
     }
@@ -91,7 +92,7 @@ public struct CreateRacerEvent : IReplayEvent
     {
         Debug.Log("Writing CREATE RACER event");
         Header.SerializeIntoBuffer(ref buffer, ref offset);
-        SerializationUtility.WriteStringNullTerminated(characterName, ref buffer, ref offset);
+        SerializationUtility.WriteInt32((int)characterType, ref buffer, ref offset);
         SerializationUtility.WriteVector3(position, ref buffer, ref offset);
         SerializationUtility.WriteQuaternion(rotation, ref buffer, ref offset);
     }
@@ -311,6 +312,36 @@ public struct DeletePropEvent : IReplayEvent
         Debug.Log("Writing DELETE PROP event");
         Header.SerializeIntoBuffer(ref buffer, ref offset);
     }
+}
+
+public struct SetAimTargetEvent : IReplayEvent
+{
+    public ReplayEventHeader Header { get; private set; }
+    public int targetReplayableId;
+
+    public SetAimTargetEvent(int eventIdIn,
+                             float timestampIn,
+                             int sourceReplayableIdIn,
+                             int targetReplayableIdIn)
+    {
+        Header = new ReplayEventHeader(ReplayEventType.SetAimTarget,
+                                       eventIdIn,
+                                       timestampIn,
+                                       sourceReplayableIdIn);
+        targetReplayableId = targetReplayableIdIn;
+    }
+    public SetAimTargetEvent(ref ReplayEventHeader headerIn,
+                             int targetReplayableIdIn)
+    {
+        Header = headerIn;
+        targetReplayableId = targetReplayableIdIn;
+    }
+    public void SerializeIntoBuffer(ref byte[] buffer, ref int offset)
+    {
+        Debug.Log("Writing SET AIM TARGET event");
+        Header.SerializeIntoBuffer(ref buffer, ref offset);
+        SerializationUtility.WriteInt32(targetReplayableId, ref buffer, ref offset);
+    } 
 }
 
 public struct ProjectileImpactEvent : IReplayEvent

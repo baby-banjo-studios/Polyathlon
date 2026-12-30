@@ -65,12 +65,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2193301636537912395, guid: e20ba774782904c49a00e42552c78255, type: 3}
+    - {fileID: 8490739744821387600, guid: e20ba774782904c49a00e42552c78255, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4524270445079756187, guid: e20ba774782904c49a00e42552c78255,
         type: 3}
-      insertIndex: 5
+      insertIndex: 4
       addedObject: {fileID: 4644237908745813200}
   m_SourcePrefab: {fileID: 100100000, guid: e20ba774782904c49a00e42552c78255, type: 3}
 --- !u!4 &219892839303414320 stripped
@@ -117,6 +118,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptedRacer
   name: 
   racerID: 0
+  characterType: 0
   movementMode: 0
   prevMovementMode: 0
   movementOptions:

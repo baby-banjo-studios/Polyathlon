@@ -1,5 +1,9 @@
 public enum GameMode
 {
     Racing,
-    Training
+    TimeTrials,
+    Battle,
+    Training,
+    Replay,
+    Debug
 }

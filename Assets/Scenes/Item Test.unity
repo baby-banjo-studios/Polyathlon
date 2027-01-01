@@ -1788,7 +1788,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &207047711
 Transform:
   m_ObjectHideFlags: 0
@@ -9376,54 +9376,6 @@ Transform:
   - {fileID: 918203593}
   - {fileID: 1635364159}
   - {fileID: 1665614149}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &649841154
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 649841156}
-  - component: {fileID: 649841155}
-  m_Layer: 0
-  m_Name: BirdSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &649841155
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 649841154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 690b80cb184acae4c9b2e61562d054b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LiveScriptedSpawner
-  livePrefab: {fileID: 16205051730581637, guid: 84ffaba213a552649b02ebd89cf640d8,
-    type: 3}
-  scritpedPrefab: {fileID: 5559911580602176832, guid: 0c5e680c98395b941b09a2e5f7441d99,
-    type: 3}
---- !u!4 &649841156
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 649841154}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 525.07214, y: 41.44, z: 610.59357}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &660156198
@@ -23256,32 +23208,32 @@ PrefabInstance:
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 200.01
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 175.51843
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 100.005
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 454213177584247800, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -87.75922
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3839294553896930475, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
@@ -23291,37 +23243,37 @@ PrefabInstance:
     - target: {fileID: 5563892495231170822, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 400.02
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 200.01
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 175.51843
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 300.01498
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6721758434021052716, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -87.75922
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6971382318219086680, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
@@ -23331,7 +23283,7 @@ PrefabInstance:
     - target: {fileID: 6971382318219086680, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6971382318219086686, guid: 1f698b379445a19409a199ba886a61a7,
         type: 3}
@@ -27545,6 +27497,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: RaceReplay
       objectReference: {fileID: 0}
+    - target: {fileID: 5561344063666520271, guid: ee81269cdd69e9d4e99f97ddef64c474,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5896020118567379197, guid: ee81269cdd69e9d4e99f97ddef64c474,
         type: 3}
       propertyPath: m_Mesh
@@ -27560,6 +27517,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 905239080}
+    - target: {fileID: 6275630757796868793, guid: ee81269cdd69e9d4e99f97ddef64c474,
+        type: 3}
+      propertyPath: filename
+      value: recording_20261230180114429
+      objectReference: {fileID: 0}
     - target: {fileID: 6685197189907629299, guid: ee81269cdd69e9d4e99f97ddef64c474,
         type: 3}
       propertyPath: m_Mesh
@@ -27618,4 +27580,3 @@ SceneRoots:
   - {fileID: 1287453217}
   - {fileID: 386515760}
   - {fileID: 1415632979}
-  - {fileID: 649841156}

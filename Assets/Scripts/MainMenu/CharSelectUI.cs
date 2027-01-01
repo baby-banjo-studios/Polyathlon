@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -24,9 +25,12 @@ public class CharSelectUI : BaseMenuUI
     private List<MainMenuPlayer> players;
     private List<PlayerReadyIndicator> indicators;
     [SerializeField]
-    private List<CharSelectPreview> charSelectPreviews;
+    private CharSelectPreview singleplayerPreview;
+    [SerializeField]
+    private List<CharSelectPreview> multiplayerPreviews;
     [SerializeField]
     private AllReadyOverlay allReadyOverlay;
+
     protected override void Awake()
     {
         base.Awake();
@@ -74,6 +78,30 @@ public class CharSelectUI : BaseMenuUI
     protected override void OnEnable()
     {
         base.OnEnable();
+        if (raceSettings.mode == GameMode.TimeTrials)
+        {
+            singleplayerPreview.gameObject.SetActive(true);
+            foreach (CharSelectPreview p in multiplayerPreviews)
+            {
+                p.gameObject.SetActive(false);
+            }
+            for (int i = 1; i < indicators.Count; i++)
+            {
+                indicators[i].gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            singleplayerPreview.gameObject.SetActive(false);
+            foreach (CharSelectPreview p in multiplayerPreviews)
+            {
+                p.gameObject.SetActive(true);
+            }
+            for (int i = 1; i < indicators.Count; i++)
+            {
+                indicators[i].gameObject.SetActive(true);
+            }
+        }
     }
 
     public override void Reset()
@@ -92,7 +120,8 @@ public class CharSelectUI : BaseMenuUI
             indicator.RemovePlayer();
         }
 
-        foreach (CharSelectPreview preview in charSelectPreviews)
+        singleplayerPreview.SelectCharacter(null);
+        foreach (CharSelectPreview preview in multiplayerPreviews)
         {
             preview.SelectCharacter(null);
         }
@@ -227,13 +256,28 @@ public class CharSelectUI : BaseMenuUI
                     }
                 }
 
-                if (raceSettings.mode == GameMode.Racing)
+                switch (raceSettings.mode)
                 {
-                    mainMenuUI.TransitionToMode(MenuMode.RaceSettings);
-                }
-                else if (raceSettings.mode == GameMode.Training)
-                {
-                    mainMenuUI.TransitionToMode(MenuMode.TrainingSelect);
+                    case GameMode.Racing:
+                        {
+                            mainMenuUI.TransitionToMode(MenuMode.RaceSettings);
+                        }
+                        break;
+                    case GameMode.TimeTrials:
+                        {
+                            mainMenuUI.TransitionToMode(MenuMode.StageSelect);
+                        }
+                        break;
+                    case GameMode.Battle:
+                        {
+                            mainMenuUI.TransitionToMode(MenuMode.BattleSettings);
+                        }
+                        break;
+                    case GameMode.Training:
+                        {
+                            mainMenuUI.TransitionToMode(MenuMode.TrainingSelect);
+                        }
+                        break;
                 }
             }
         }
@@ -379,7 +423,14 @@ public class CharSelectUI : BaseMenuUI
     {
         if (player.PlayerNum >= 0 && player.PlayerNum < maxLocalPlayers)
         {
-            return charSelectPreviews[player.PlayerNum];
+            if (raceSettings.mode == GameMode.TimeTrials)
+            {
+                return singleplayerPreview;
+            }
+            else
+            {
+                return multiplayerPreviews[player.PlayerNum];
+            }
         }
         return null;
     }

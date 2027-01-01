@@ -709189,6 +709189,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: RaceReplay
       objectReference: {fileID: 0}
+    - target: {fileID: 5561344063666520271, guid: ee81269cdd69e9d4e99f97ddef64c474,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5784614329629139540, guid: ee81269cdd69e9d4e99f97ddef64c474,
         type: 3}
       propertyPath: m_Mesh

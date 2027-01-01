@@ -106,70 +106,96 @@ public class RaceManager : MonoBehaviour
     }
 
     private void SpawnPlayers()
-    {
-        if (!dontAddRacers && !ReplayManager.IsReplay)
+    {     
+        // race starter code
+        testRun = raceSettings.testSettings;
+        GameMode mode = raceSettings.mode;
+        if (dontAddRacers)
         {
-            // race starter code
-            testRun = raceSettings.testSettings;
-
-            // get all the starting positions
-            startingPositions = new Transform[startingPositionsParent.childCount];
-            for (int i = 0; i < startingPositionsParent.childCount; i++)
-            {
-                startingPositions[i] = startingPositionsParent.GetChild(i);
-            }
-
-            // Get the racers
-            // First instantiate the NPCs
-            List<CharacterRegistry> npcChoices = new List<CharacterRegistry>();
-            if (!isTrainingCourse)
-            {
-                npcChoices = raceSettings.GetNPCChoices();
-                for (int i = 0; i < npcChoices.Count; i++)
-                {
-                    AddNPC(npcChoices[i], i);
-                }
-            }
-            // Next instantiate the players
-            if (!testRun)
-            {
-                List<RaceSettings.PlayerChoice> playerChoices = raceSettings.PlayerChoices;
-                for (int i = 0; i < playerChoices.Count; i++)
-                {
-                    AddPlayer(playerChoices[i], i);
-                }
-                // activate dummy camera for 3 player splitscreen
-                ShowDummyUI(true);
-                realPlayersInRace = playerChoices.Count;
-            }
-            else
-            {
-                RaceSettings.PlayerChoice choice = new RaceSettings.PlayerChoice(0, 
-                                                                                 RaceSettings.instance.defaultCharacterRegistry,
-                                                                                 ControlScheme.Keyboard,
-                                                                                 new InputDevice[] { Keyboard.current, Mouse.current });    // TODD get actual device here
-                AddPlayer(choice, 0);
-                realPlayersInRace = 1;
-
-            }
-            //Destroy(raceSettings.gameObject);
+            mode = GameMode.Debug;
         }
-        else
+        else if (isTrainingCourse)
         {
-            // test scene - player game object exists but need to initialize
-            PlayerController firstPlayer = FindFirstObjectByType<PlayerController>();
-            if (firstPlayer != null)
-            {
-                InitializePlayer(firstPlayer, "Test Player", 0, firstPlayer.characterType);
-            }
-            foreach (NPC npc in FindObjectsByType<NPC>(FindObjectsSortMode.None))
-            {
-                racers.Add(npc);
-            }
+            mode = GameMode.Training;
+        }
+
+        // get all the starting positions
+        startingPositions = new Transform[startingPositionsParent.childCount];
+        for (int i = 0; i < startingPositionsParent.childCount; i++)
+        {
+            startingPositions[i] = startingPositionsParent.GetChild(i);
+        }
+
+        switch (mode)
+        {
+            case GameMode.Racing:
+            case GameMode.Battle:
+                {
+                    // First instantiate the NPCs
+                    List<CharacterRegistry> npcChoices = raceSettings.GetNPCChoices();
+                    for (int i = 0; i < npcChoices.Count; i++)
+                    {
+                        AddNPC(npcChoices[i], i);
+                    }
+
+                    // Next instantiate the players
+                    AddAllPlayers(testRun);
+                }
+                break;
+            case GameMode.TimeTrials:
+            case GameMode.Training:
+                {
+                    // only players, no NPCS in time trials or training courses
+                    // note that there will only be 1 player in TimeTrials
+                    AddAllPlayers(testRun);
+                }
+                break;
+            case GameMode.Replay:
+                {
+                    // don't add any players, ghosts will be added through scripted events
+                }
+                break;
+            case GameMode.Debug:
+                {
+                    // test scene - player game object exists but need to initialize
+                    PlayerController firstPlayer = FindFirstObjectByType<PlayerController>();
+                    if (firstPlayer != null)
+                    {
+                        InitializePlayer(firstPlayer, "Test Player", 0, firstPlayer.characterType);
+                    }
+                    foreach (NPC npc in FindObjectsByType<NPC>(FindObjectsSortMode.None))
+                    {
+                        racers.Add(npc);
+                    }
+                }
+                break;
         }
 
         ReassignRacerIDs();
     }
+
+    private void AddAllPlayers(bool isTest)
+    {
+        if (isTest)
+        {
+            RaceSettings.PlayerChoice choice = new RaceSettings.PlayerChoice(0, 
+                                                                             RaceSettings.instance.defaultCharacterRegistry,
+                                                                             ControlScheme.Keyboard,
+                                                                             new InputDevice[] { Keyboard.current, Mouse.current });    // TODD get actual device here
+            AddPlayer(choice, 0);
+            realPlayersInRace = 1;
+        }
+        else
+        {
+            for (int i = 0; i < raceSettings.PlayerChoices.Count; i++)
+            {
+                AddPlayer(raceSettings.PlayerChoices[i], i);
+            }
+            // activate dummy camera for 3 player splitscreen
+            ShowDummyUI(true);
+            realPlayersInRace = raceSettings.PlayerChoices.Count;
+        }
+    } 
 
     public static bool AddDummyPlayer()
     {

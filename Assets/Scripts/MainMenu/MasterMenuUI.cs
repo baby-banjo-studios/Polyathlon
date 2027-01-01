@@ -11,6 +11,8 @@ public class MasterMenuUI : MonoBehaviour
     [SerializeField]
     private BaseMenuUI titleUI;
     [SerializeField]
+    private BaseMenuUI gameModeSelectUI;
+    [SerializeField]
     private BaseMenuUI charSelectUI;
     [SerializeField]
     private BaseMenuUI raceSettingsUI;
@@ -68,6 +70,7 @@ public class MasterMenuUI : MonoBehaviour
     public void TransitionToMode(MenuMode newMode)
     {
         titleUI.gameObject.SetActive(false);
+        gameModeSelectUI.gameObject.SetActive(false);
         charSelectUI.gameObject.SetActive(false);
         raceSettingsUI.gameObject.SetActive(false);
         stageSelectUI.gameObject.SetActive(false);
@@ -86,49 +89,54 @@ public class MasterMenuUI : MonoBehaviour
         switch (newMode)
         {
             case MenuMode.Title:
-            {
-                currentMenu = titleUI;
-            }
-            break;
+                {
+                    currentMenu = titleUI;
+                }
+                break;
+            case MenuMode.GameModeSelect:
+                {
+                    currentMenu = gameModeSelectUI;
+                }
+                break;
             case MenuMode.CharacterSelect:
-            {
-                currentMenu = charSelectUI;
-            }
-            break;
+                {
+                    currentMenu = charSelectUI;
+                }
+                break;
             case MenuMode.RaceSettings:
-            {
-                currentMenu = raceSettingsUI;
-            }
-            break;
+                {
+                    currentMenu = raceSettingsUI;
+                }
+                break;
             case MenuMode.StageSelect:
-            {
-                currentMenu = stageSelectUI;
-            }
-            break;
+                {
+                    currentMenu = stageSelectUI;
+                }
+                break;
             case MenuMode.TrainingSelect:
-            {
-                currentMenu = trainingSelectUI;
-            }
-            break;
+                {
+                    currentMenu = trainingSelectUI;
+                }
+                break;
             case MenuMode.Settings:
-            {
-                currentMenu = settingsUI;
-            }
-            break;
+                {
+                    currentMenu = settingsUI;
+                }
+                break;
             case MenuMode.Polypedia:
-            {
-                currentMenu = polypediaUI;
-            }
-            break;
+                {
+                    currentMenu = polypediaUI;
+                }
+                break;
             case MenuMode.Gallery:
-            {
-                currentMenu = galleryUI;
-            }
-            break;
+                {
+                    currentMenu = galleryUI;
+                }
+                break;
             case MenuMode.Credits:
-            {
-                currentMenu = creditsUI;
-            }
+                {
+                    currentMenu = creditsUI;
+                }
             break;
         }
 
